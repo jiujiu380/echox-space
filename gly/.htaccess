@@ -1,0 +1,19 @@
+Options -Indexes
+
+# 阻止直接下载配置、结构与说明
+<FilesMatch "\.(sql|md)$">
+  Require all denied
+</FilesMatch>
+<Files "config.php">
+  Require all denied
+</Files>
+<Files "config.sample.php">
+  Require all denied
+</Files>
+
+# 禁止访问内部函数目录（Apache 2.4）
+<IfModule mod_authz_core.c>
+  <FilesMatch "^(functions|db|config)\.php$">
+    Require all denied
+  </FilesMatch>
+</IfModule>
