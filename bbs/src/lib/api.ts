@@ -1,5 +1,6 @@
 import type {
   AdminPendingItem,
+  AdminStats,
   AppItem,
   Banner,
   CheckinInfo,
@@ -38,6 +39,7 @@ export type BootstrapData = {
   uploads?: UploadStats;
   downloads?: DownloadRecord[];
   pending?: AdminPendingItem[];
+  adminStats?: AdminStats | null;
   redeemRecords?: RedeemRecord[];
 };
 

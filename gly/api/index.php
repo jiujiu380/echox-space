@@ -376,6 +376,7 @@ function api_bootstrap(): array
         ];
     }
 
+    $adminStats = null;
     $uploads = ['sources' => 0, 'apps' => 0, 'posts' => 0];
     $pending = [];
     $downloads = [];
@@ -388,16 +389,48 @@ function api_bootstrap(): array
         }
         if (in_array($user['role'], ['admin', 'reviewer'], true)) {
             $pending = admin_pending_items();
+            $adminStats = [
+                'users' => (int) db()->query('SELECT COUNT(*) FROM users WHERE status = 1')->fetchColumn(),
+                'posts' => (int) db()->query('SELECT COUNT(*) FROM posts WHERE status = "published"')->fetchColumn(),
+                'sources' => (int) db()->query('SELECT COUNT(*) FROM sources WHERE status = "published"')->fetchColumn(),
+                'apps' => (int) db()->query('SELECT COUNT(*) FROM apps WHERE status = "published"')->fetchColumn(),
+                'downloads' => (int) db()->query('SELECT COUNT(*) FROM downloads')->fetchColumn(),
+                'pending' => count($pending),
+            ];
         }
         $stmt = db()->prepare('SELECT * FROM downloads WHERE user_id = ? ORDER BY id DESC LIMIT 50');
         $stmt->execute([$userId]);
-        foreach ($stmt->fetchAll() as $row) {
+        $downloadRows = $stmt->fetchAll();
+        $downloadSourceIds = [];
+        $downloadAppIds = [];
+        foreach ($downloadRows as $row) {
+            if ($row['item_type'] === 'source') $downloadSourceIds[] = (int) $row['item_id'];
+            else $downloadAppIds[] = (int) $row['item_id'];
+        }
+        $downloadItems = [];
+        if ($downloadSourceIds) {
+            $in = implode(',', array_fill(0, count($downloadSourceIds), '?'));
+            $q = db()->prepare('SELECT id, status, download_url FROM sources WHERE id IN (' . $in . ')');
+            $q->execute($downloadSourceIds);
+            foreach ($q->fetchAll() as $item) $downloadItems['source:' . $item['id']] = $item;
+        }
+        if ($downloadAppIds) {
+            $in = implode(',', array_fill(0, count($downloadAppIds), '?'));
+            $q = db()->prepare('SELECT id, status, download_url FROM apps WHERE id IN (' . $in . ')');
+            $q->execute($downloadAppIds);
+            foreach ($q->fetchAll() as $item) $downloadItems['app:' . $item['id']] = $item;
+        }
+        foreach ($downloadRows as $row) {
+            $key = $row['item_type'] . ':' . $row['item_id'];
+            $item = $downloadItems[$key] ?? null;
             $downloads[] = [
                 'id' => (int) $row['id'],
                 'type' => (string) $row['item_type'],
                 'itemId' => (int) $row['item_id'],
                 'title' => (string) $row['title'],
                 'createdAt' => format_dt($row['created_at']),
+                'downloadUrl' => isset($item['download_url']) ? (string) $item['download_url'] : '',
+                'removed' => !$item || $item['status'] !== 'published',
             ];
         }
         $redeemList = redeem_records($user);
@@ -442,6 +475,7 @@ function api_bootstrap(): array
         'uploads' => $uploads,
         'downloads' => $downloads,
         'pending' => $pending,
+        'adminStats' => $adminStats,
         'redeemRecords' => $redeemList,
         'config' => $config,
     ];

@@ -4,7 +4,6 @@ import React, { useState } from "react";
 import { Alert, Linking, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { Avatar, Btn, EmptyState, PageHeader, Screen, Segmented } from "../../components/ui";
 import { useApp } from "../../lib/app-context";
-import { users } from "../../lib/demo";
 import { timeAgo } from "../../lib/format";
 import type { AdminPendingItem } from "../../lib/types";
 import { withAlpha } from "../../theme";
@@ -22,7 +21,7 @@ export default function AdminPanelScreen() {
   const { colors } = useTheme();
   const router = useRouter();
   const toast = useToast();
-  const { adminRole, user, pending, sources, adminReview, exitAdmin, server, online, home } = useApp();
+  const { adminRole, user, pending, adminStats, adminReview, exitAdmin, server, online, home } = useApp();
   const [tab, setTab] = useState<TabKey>("overview");
   const [filter, setFilter] = useState<"all" | "post" | "source" | "app">("all");
   const [busy, setBusy] = useState<string | null>(null);
@@ -115,12 +114,15 @@ export default function AdminPanelScreen() {
         {tab === "overview" ? (
           <View style={{ marginTop: 14 }}>
             <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 10 }}>
-              {[
-                { label: "待审核", value: pending.length, icon: "time-outline" as const, tint: "#E08A2E" },
-                { label: "注册用户", value: users.length, icon: "people-outline" as const, tint: "#2E8BFF" },
-                { label: "帖子", value: home.posts.length, icon: "chatbubbles-outline" as const, tint: "#7C5CFF" },
-                { label: "源码", value: sources.length, icon: "cube-outline" as const, tint: "#12A47A" }
-              ].map((item) => (
+              {(isAdmin
+                ? [
+                    { label: "待审核", value: adminStats.pending, icon: "time-outline" as const, tint: "#E08A2E" },
+                    { label: "注册用户", value: adminStats.users, icon: "people-outline" as const, tint: "#2E8BFF" },
+                    { label: "帖子", value: adminStats.posts, icon: "chatbubbles-outline" as const, tint: "#7C5CFF" },
+                    { label: "源码", value: adminStats.sources, icon: "cube-outline" as const, tint: "#12A47A" }
+                  ]
+                : [{ label: "待审核", value: adminStats.pending, icon: "time-outline" as const, tint: "#E08A2E" }]
+              ).map((item) => (
                 <View key={item.label} style={{ width: "47%", flexGrow: 1, padding: 14, borderRadius: 18, backgroundColor: colors.surface, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.line }}>
                   <View style={{ width: 30, height: 30, borderRadius: 9, backgroundColor: withAlpha(item.tint, 0.12), alignItems: "center", justifyContent: "center" }}>
                     <Ionicons name={item.icon} size={15} color={item.tint} />

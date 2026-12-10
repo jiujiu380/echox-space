@@ -184,6 +184,7 @@ export type DownloadRecord = {
   title: string;
   createdAt: string;
   removed?: boolean;
+  downloadUrl?: string;
   cover?: Img;
 };
 
@@ -197,6 +198,15 @@ export type InviteInfo = {
 };
 
 export type UploadStats = { sources: number; apps: number; posts: number };
+
+export type AdminStats = {
+  users: number;
+  posts: number;
+  sources: number;
+  apps: number;
+  downloads: number;
+  pending: number;
+};
 
 export type AdminPendingItem = {
   id: number;

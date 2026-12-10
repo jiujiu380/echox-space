@@ -23,6 +23,7 @@ import {
 } from "./demo";
 import type {
   AdminPendingItem,
+  AdminStats,
   AppItem,
   AppItem as AppRecord,
   CheckinInfo,
@@ -65,6 +66,7 @@ type AppStateShape = {
   uploads: UploadStats;
   downloads: DownloadRecord[];
   pending: AdminPendingItem[];
+  adminStats: AdminStats;
   comments: Comment[];
   redeemRecords: RedeemRecord[];
   adminRole: string | null;
@@ -111,6 +113,7 @@ const initial: AppStateShape = {
   uploads: demoUploads,
   downloads: demoDownloads,
   pending: demoPending,
+  adminStats: { users: 8, posts: 8, sources: 6, apps: 6, downloads: 5, pending: demoPending.length },
   comments: demoComments,
   redeemRecords: demoRedeem,
   adminRole: null
@@ -148,6 +151,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       uploads: data.uploads ?? s.uploads,
       downloads: data.downloads ?? s.downloads,
       pending: data.pending ?? s.pending,
+      adminStats: data.adminStats ?? s.adminStats,
       redeemRecords: data.redeemRecords ?? s.redeemRecords,
       signedIn: Boolean(data.user) || s.signedIn
     }));

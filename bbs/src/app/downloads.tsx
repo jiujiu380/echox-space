@@ -22,7 +22,7 @@ export default function DownloadsScreen() {
           <View style={{ gap: 10 }}>
             {downloads.map((record) => {
               const exists = record.type === "source" ? sources.some((s) => s.id === record.itemId) : apps.some((a) => a.id === record.itemId);
-              const removed = Boolean(record.removed) || !exists;
+              const removed = record.removed !== undefined ? record.removed : !exists;
               return (
                 <Pressable
                   key={record.id}
@@ -32,8 +32,8 @@ export default function DownloadsScreen() {
                       return;
                     }
                     const target = record.type === "source" ? sources.find((s) => s.id === record.itemId) : apps.find((a) => a.id === record.itemId);
-                    if (target?.downloadUrl) {
-                      Linking.openURL(target.downloadUrl).catch(() => toast.show("下载地址打开失败", "alert-circle-outline"));
+                    if (record.downloadUrl || target?.downloadUrl) {
+                      Linking.openURL(record.downloadUrl || target!.downloadUrl!).catch(() => toast.show("下载地址打开失败", "alert-circle-outline"));
                       return;
                     }
                     router.push(
