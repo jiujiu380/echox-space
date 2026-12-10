@@ -1,0 +1,5 @@
+# 只允许图片访问，禁止执行脚本
+<FilesMatch "\.(php|php3|php4|php5|phtml|pl|py|cgi|sh|asp|aspx|jsp)$">
+  Require all denied
+</FilesMatch>
+Options -Indexes
