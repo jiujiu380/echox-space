@@ -56,7 +56,7 @@ export default function LoginScreen() {
         <Logo width={92} />
         <RoundIconButton icon="close" onPress={close} />
       </View>
-      <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === "ios" ? "padding" : undefined}>
+      <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === "ios" ? "padding" : "height"}>
         <ScrollView showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled" contentContainerStyle={{ paddingHorizontal: 24, paddingTop: 18, paddingBottom: 36 }}>
           <Text style={{ fontSize: 30, lineHeight: 39, fontWeight: "700", color: colors.ink, letterSpacing: -0.8 }}>
             {mode === "login" ? "欢迎回到\n回声空间" : "成为新的\n回响者"}

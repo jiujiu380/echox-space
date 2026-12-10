@@ -168,7 +168,7 @@ export default function WalletScreen() {
       </ScrollView>
 
       <Modal visible={open} transparent animationType="fade" onRequestClose={() => setOpen(false)}>
-        <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : undefined} style={{ flex: 1 }}>
+        <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : "height"} style={{ flex: 1 }}>
           <Pressable style={{ flex: 1, backgroundColor: "rgba(4,10,18,0.55)" }} onPress={() => setOpen(false)} />
           <View
             style={{

@@ -49,7 +49,7 @@ export default function PostDetailScreen() {
 
   return (
     <Screen edges={["top", "bottom"]}>
-      <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === "ios" ? "padding" : undefined}>
+      <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === "ios" ? "padding" : "height"}>
         <PageHeader
           title={post.board.name}
           subtitle={fullDate(post.createdAt) + " · 来自" + post.ipProvince}

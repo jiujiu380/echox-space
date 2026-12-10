@@ -19,7 +19,7 @@ import { useTheme } from "../../lib/theme-context";
 export default function ProfileScreen() {
   const { colors, isDark } = useTheme();
   const router = useRouter();
-  const { user, vip, wallet, checkin, uploads, refresh } = useApp();
+  const { user, vip, wallet, checkin, uploads, refresh, home } = useApp();
   const { width } = useWindowDimensions();
   const W = Math.min(width, 560);
   const [refreshing, setRefreshing] = useState(false);
@@ -172,7 +172,7 @@ export default function ProfileScreen() {
               <Ionicons name="diamond" size={12} color="#FFFFFF" />
             </View>
             <Text style={{ flex: 1, fontSize: 11.5, color: colors.gold, fontWeight: "600" }} numberOfLines={1}>
-              {isVip ? "尊敬的VIP用户，您好。" : "VIP | 年会员低至39.9元！"}
+              {isVip ? "尊敬的VIP用户，您好。" : "VIP | 年会员低至" + home.config.vipPrice + "元！"}
             </Text>
             <View style={{ flexDirection: "row", alignItems: "center", gap: 2 }}>
               <Text style={{ fontSize: 10.5, color: colors.gold }}>{isVip ? "查看权益" : "去查看"}</Text>

@@ -351,7 +351,9 @@ function api_bootstrap(): array
     }
 
     $apps = [];
-    foreach (db()->query('SELECT * FROM apps WHERE status = "published" ORDER BY id DESC LIMIT 30')->fetchAll() as $row) {
+    $appStmt = db()->query('SELECT a.*, u.uid, u.nickname, u.avatar, u.level, u.role, u.title, u.vip_until, u.coins, u.bio, u.invite_code, u.created_at AS user_created_at
+        FROM apps a LEFT JOIN users u ON u.id = a.user_id WHERE a.status = "published" ORDER BY a.id DESC LIMIT 30');
+    foreach ($appStmt->fetchAll() as $row) {
         $apps[] = public_app($row);
     }
 

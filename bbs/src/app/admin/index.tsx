@@ -143,7 +143,7 @@ export default function AdminGateScreen() {
   return (
     <Screen edges={["top", "bottom"]}>
       <PageHeader title="管理中心" subtitle="仅限管理员与审核员" />
-      <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === "ios" ? "padding" : undefined}>
+      <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === "ios" ? "padding" : "height"}>
         <ScrollView showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled" contentContainerStyle={{ paddingHorizontal: 18, paddingBottom: 36 }}>
           <View style={{ borderRadius: 22, overflow: "hidden" }}>
             <LinearGradient
