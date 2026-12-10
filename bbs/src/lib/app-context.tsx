@@ -446,7 +446,11 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   );
 
   const adminReview = useCallback(async (id: number, type: string, approve: boolean) => {
-    setState((s) => ({ ...s, pending: s.pending.filter((p) => !(p.id === id && p.type === type)) }));
+    setState((s) => ({
+      ...s,
+      pending: s.pending.filter((p) => !(p.id === id && p.type === type)),
+      adminStats: { ...s.adminStats, pending: Math.max(0, s.adminStats.pending - 1) }
+    }));
     if (ref.current.online) {
       await api.adminReview({ id, type, approve });
     }

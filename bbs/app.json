@@ -7,11 +7,6 @@
     "icon": "./assets/icon.png",
     "scheme": "echox",
     "userInterfaceStyle": "automatic",
-    "splash": {
-      "image": "./assets/splash-icon.png",
-      "resizeMode": "contain",
-      "backgroundColor": "#070B12"
-    },
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.jiujiu380.echox"
@@ -24,7 +19,6 @@
         "monochromeImage": "./assets/monochrome-icon.png"
       },
       "predictiveBackGestureEnabled": false,
-      "edgeToEdgeEnabled": true,
       "permissions": [
         "android.permission.INTERNET",
         "android.permission.ACCESS_NETWORK_STATE"
@@ -36,7 +30,16 @@
       "output": "single"
     },
     "plugins": [
-      "expo-router"
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#070B12",
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 180,
+          "resizeMode": "contain"
+        }
+      ]
     ],
     "extra": {
       "apiBase": ""
