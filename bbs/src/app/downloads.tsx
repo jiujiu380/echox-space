@@ -53,7 +53,7 @@ export default function DownloadsScreen() {
                     opacity: pressed ? 0.9 : 1
                   })}
                 >
-                  <View style={{ width: 46, height: 46, borderRadius: 0, overflow: "hidden", backgroundColor: colors.surfaceAlt }}>
+                  <View style={{ width: 46, height: 46, borderRadius: record.type === "app" ? 12 : 0, overflow: "hidden", backgroundColor: colors.surfaceAlt }}>
                     {record.cover ? (
                       <Image source={typeof record.cover === "string" ? { uri: record.cover } : record.cover} style={{ width: "100%", height: "100%" }} resizeMode="cover" />
                     ) : (

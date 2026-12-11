@@ -207,11 +207,12 @@ export function Avatar({ user, size = 42, ring = false }: { user: User; size?: n
       style={{
         width: size,
         height: size,
+        borderRadius: size / 2,
         padding: ring || user.role === "admin" ? 2 : 0,
         backgroundColor: border
       }}
     >
-      <View style={{ flex: 1, overflow: "hidden", backgroundColor: colors.surfaceAlt }}>
+      <View style={{ flex: 1, overflow: "hidden", backgroundColor: colors.surfaceAlt, borderRadius: size / 2 }}>
         {user.avatar ? (
           <Image
             source={typeof user.avatar === "string" ? { uri: user.avatar } : user.avatar}
@@ -231,6 +232,7 @@ export function Avatar({ user, size = 42, ring = false }: { user: User; size?: n
             bottom: -3,
             width: size * 0.34,
             height: size * 0.34,
+            borderRadius: size * 0.17,
             backgroundColor: colors.gold,
             alignItems: "center",
             justifyContent: "center",

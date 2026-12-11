@@ -3,6 +3,7 @@ import type {
   AdminStats,
   AppItem,
   Banner,
+  Board,
   CheckinInfo,
   Comment,
   DownloadRecord,
@@ -25,6 +26,7 @@ import type {
 
 export type BootstrapData = {
   banners?: Banner[];
+  boards?: Board[];
   quickButtons?: QuickButton[];
   posts?: Post[];
   config?: SiteConfig;
@@ -115,6 +117,28 @@ async function request<T>(
 export const api = {
   bootstrap: () => request<BootstrapData>("bootstrap"),
   logout: () => request<{ ok: boolean }>("logout", { method: "POST" }),
+  createPost: (payload: { content: string; boardId: number; images: string[] }) =>
+    request<{ ok: boolean; id: number }>("createPost", { method: "POST", body: payload }),
+  createSource: (payload: {
+    title: string;
+    description: string;
+    version: string;
+    size: string;
+    tags: string;
+    cover: string;
+    screenshots: string[];
+    downloadUrl: string;
+  }) => request<{ ok: boolean; id: number }>("createSource", { method: "POST", body: payload }),
+  createApp: (payload: {
+    name: string;
+    category: string;
+    version: string;
+    size: string;
+    description: string;
+    icon: string;
+    screenshots: string[];
+    downloadUrl: string;
+  }) => request<{ ok: boolean; id: number }>("createApp", { method: "POST", body: payload }),
   login: (account: string, password: string) =>
     request<{ token: string; user: User }>("login", { method: "POST", body: { account, password } }),
   register: (payload: { account: string; password: string; nickname: string; code?: string }) =>

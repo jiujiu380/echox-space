@@ -1,5 +1,6 @@
 import React, { useCallback, useState } from "react";
-import { RefreshControl, ScrollView, Text, View } from "react-native";
+import { Pressable, RefreshControl, ScrollView, Text, View } from "react-native";
+import { Ionicons } from "@expo/vector-icons";
 import { BannerCarousel } from "../../components/BannerCarousel";
 import { PostCard } from "../../components/PostCard";
 import { QuickGrid } from "../../components/QuickGrid";
@@ -55,6 +56,29 @@ export default function HomeScreen() {
         <View style={{ paddingHorizontal: 16, marginTop: 12 }}>
           <QuickGrid items={home.quickButtons} textSize={config.quickTextSize} />
         </View>
+
+        <Pressable
+          onPress={() => router.push("/publish")}
+          style={({ pressed }) => ({
+            marginHorizontal: 16,
+            marginTop: 10,
+            height: 46,
+            borderWidth: 1,
+            borderColor: colors.lineStrong,
+            backgroundColor: pressed ? colors.surfaceAlt : colors.surface,
+            flexDirection: "row",
+            alignItems: "center",
+            paddingHorizontal: 12,
+            gap: 9
+          })}
+        >
+          <View style={{ width: 22, height: 22, backgroundColor: colors.brand, alignItems: "center", justifyContent: "center" }}>
+            <Ionicons name="add" size={14} color="#FFFFFF" />
+          </View>
+          <Text style={{ flex: 1, fontSize: 11.5, fontWeight: "700", color: colors.ink }}>发布新的内容</Text>
+          <Text style={{ fontSize: 9, color: colors.faint }}>选择板块 · 提交审核</Text>
+          <Ionicons name="arrow-forward" size={12} color={colors.faint} />
+        </Pressable>
 
         <View style={{ paddingHorizontal: 16 }}>
           <SectionTitle

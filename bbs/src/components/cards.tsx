@@ -87,7 +87,7 @@ export function AppRow({ app }: { app: AppItem }) {
         borderColor: colors.line
       })}
     >
-      <View style={{ width: 50, height: 50, overflow: "hidden", borderWidth: 1, borderColor: colors.line }}>
+      <View style={{ width: 50, height: 50, overflow: "hidden", borderWidth: 1, borderColor: colors.line, borderRadius: 14 }}>
         {app.icon ? (
           <Image
             source={typeof app.icon === "string" ? { uri: app.icon } : app.icon}

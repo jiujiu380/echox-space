@@ -119,7 +119,7 @@ export default function AppDetailScreen() {
       />
       <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: 108 }}>
         <View style={{ paddingHorizontal: 18, alignItems: "center", paddingTop: 10 }}>
-          <View style={{ width: 106, height: 106, borderRadius: 0, overflow: "hidden", shadowColor: app.color, shadowOpacity: 0.3, shadowRadius: 22, shadowOffset: { width: 0, height: 12 }, elevation: 10 }}>
+          <View style={{ width: 106, height: 106, borderRadius: 24, overflow: "hidden" }}>
             {app.icon ? (
               <Image source={typeof app.icon === "string" ? { uri: app.icon } : app.icon} style={{ width: "100%", height: "100%" }} />
             ) : (

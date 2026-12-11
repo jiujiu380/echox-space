@@ -81,7 +81,7 @@ export default function HistoryScreen() {
                   opacity: pressed ? 0.9 : 1
                 })}
               >
-                <View style={{ width: 48, height: 48, borderRadius: 0, overflow: "hidden", backgroundColor: colors.surfaceAlt }}>
+                <View style={{ width: 48, height: 48, borderRadius: item.kind === "app" ? 12 : 0, overflow: "hidden", backgroundColor: colors.surfaceAlt }}>
                   {item.cover ? (
                     <Image source={typeof item.cover === "string" ? { uri: item.cover } : item.cover} style={{ width: "100%", height: "100%" }} resizeMode="cover" />
                   ) : (

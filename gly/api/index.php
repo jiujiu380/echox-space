@@ -325,6 +325,11 @@ function api_bootstrap(): array
         ];
     }
 
+    $boards = [];
+    foreach (db()->query('SELECT * FROM boards WHERE status = 1 ORDER BY sort ASC, id ASC')->fetchAll() as $row) {
+        $boards[] = ['id' => (int) $row['id'], 'name' => (string) $row['name']];
+    }
+
     $quick = [];
     foreach (db()->query('SELECT * FROM quick_buttons WHERE visible = 1 ORDER BY sort ASC, id ASC')->fetchAll() as $row) {
         $quick[] = [
@@ -463,6 +468,7 @@ function api_bootstrap(): array
 
     return [
         'banners' => $banners,
+        'boards' => $boards,
         'quickButtons' => $quick,
         'posts' => $posts,
         'sources' => $sources,
@@ -545,6 +551,83 @@ try {
     switch ($action) {
         case 'bootstrap':
             json_out(api_bootstrap());
+
+        case 'createPost': {
+            $user = require_user();
+            $content = trim((string) input('content'));
+            $boardId = (int) input('boardId');
+            $images = input('images', []);
+            if ($content === '' || mb_strlen($content) > 5000) json_out(null, 400, '帖子内容需要 1-5000 个字');
+            if ($boardId <= 0) json_out(null, 400, '请选择板块');
+            $stmt = db()->prepare('SELECT id FROM boards WHERE id = ? AND status = 1 LIMIT 1');
+            $stmt->execute([$boardId]);
+            if (!$stmt->fetchColumn()) json_out(null, 404, '板块不存在或已隐藏');
+            if (!is_array($images)) $images = [];
+            $images = array_slice($images, 0, 6);
+            $paths = [];
+            foreach ($images as $data) {
+                if (is_string($data) && $data !== '') $paths[] = save_data_image($data, 'uploads/posts');
+            }
+            $province = ip_location(client_ip());
+            $stmt = db()->prepare('INSERT INTO posts (user_id, board_id, content, images, status, ip_province, created_at) VALUES (?, ?, ?, ?, "pending", ?, NOW())');
+            $stmt->execute([(int) $user['id'], $boardId, $content, json_encode($paths, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES), $province]);
+            $id = (int) db()->lastInsertId();
+            notify((int) $user['id'], 'audit', '帖子已提交审核', '「' . mb_substr($content, 0, 40) . '」已提交，审核通过后会出现在广场。');
+            json_out(['ok' => true, 'id' => $id]);
+        }
+
+        case 'createSource': {
+            $user = require_user();
+            $title = trim((string) input('title'));
+            $description = trim((string) input('description'));
+            $version = trim((string) input('version', '1.0.0'));
+            $sizeLabel = trim((string) input('size', ''));
+            $tags = trim((string) input('tags', ''));
+            $downloadUrl = trim((string) input('downloadUrl', ''));
+            $cover = (string) input('cover', '');
+            $shots = input('screenshots', []);
+            if ($title === '') json_out(null, 400, '请填写源码标题');
+            if ($cover === '') json_out(null, 400, '请上传封面');
+            if (!is_array($shots)) $shots = [];
+            $coverPath = save_data_image($cover, 'uploads/sources');
+            $shotPaths = [];
+            foreach (array_slice($shots, 0, 6) as $data) {
+                if (is_string($data) && $data !== '') $shotPaths[] = save_data_image($data, 'uploads/sources');
+            }
+            $province = ip_location(client_ip());
+            $stmt = db()->prepare('INSERT INTO sources (user_id, title, cover, cover_w, cover_h, description, version, size_label, tags, screenshots, download_url, status, ip_province, created_at) VALUES (?, ?, ?, 900, 1000, ?, ?, ?, ?, ?, ?, "pending", ?, NOW())');
+            $stmt->execute([(int) $user['id'], $title, $coverPath, $description, $version, $sizeLabel, $tags, json_encode($shotPaths, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES), $downloadUrl, $province]);
+            $id = (int) db()->lastInsertId();
+            notify((int) $user['id'], 'audit', '源码已提交审核', '「' . $title . '」已提交，审核通过后会出现在源码空间。');
+            json_out(['ok' => true, 'id' => $id]);
+        }
+
+        case 'createApp': {
+            $user = require_user();
+            $name = trim((string) input('name'));
+            $category = trim((string) input('category'));
+            $version = trim((string) input('version', '1.0.0'));
+            $sizeLabel = trim((string) input('size', ''));
+            $description = trim((string) input('description'));
+            $downloadUrl = trim((string) input('downloadUrl', ''));
+            $color = trim((string) input('color', '#2E8BFF'));
+            $icon = (string) input('icon', '');
+            $shots = input('screenshots', []);
+            if ($name === '') json_out(null, 400, '请填写应用名称');
+            if ($category === '') json_out(null, 400, '请选择应用分类');
+            if (!is_array($shots)) $shots = [];
+            $iconPath = $icon !== '' ? save_data_image($icon, 'uploads/apps') : '';
+            $shotPaths = [];
+            foreach (array_slice($shots, 0, 6) as $data) {
+                if (is_string($data) && $data !== '') $shotPaths[] = save_data_image($data, 'uploads/apps');
+            }
+            $stmt = db()->prepare('INSERT INTO apps (user_id, name, icon, color, category, version, size_label, downloads, rating, description, screenshots, download_url, status, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, 0, 5.0, ?, ?, ?, "pending", NOW())');
+            $stmt->execute([(int) $user['id'], $name, $iconPath, $color, $category, $version, $sizeLabel, $description, json_encode($shotPaths, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES), $downloadUrl]);
+            $id = (int) db()->lastInsertId();
+            notify((int) $user['id'], 'audit', '应用已提交审核', '「' . $name . '」已提交，审核通过后会上架应用市场。');
+            json_out(['ok' => true, 'id' => $id]);
+        }
+
 
         case 'login': {
             $account = trim((string) input('account'));
@@ -1070,6 +1153,9 @@ try {
             json_out(null, 404, '未知的接口：' . $action);
     }
 } catch (Throwable $e) {
+    if ($e instanceof RuntimeException) {
+        json_out(null, 400, $e->getMessage());
+    }
     if (!empty($CONFIG['debug'])) {
         json_out(null, 500, $e->getMessage() . ' @' . $e->getFile() . ':' . $e->getLine());
     }

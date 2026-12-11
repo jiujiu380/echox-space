@@ -111,7 +111,7 @@ export default function UploadsScreen() {
                     borderColor: colors.line
                   }}
                 >
-                  <View style={{ width: 46, height: 46, borderRadius: 0, backgroundColor: item.color, alignItems: "center", justifyContent: "center" }}>
+                  <View style={{ width: 46, height: 46, borderRadius: 12, overflow: "hidden", backgroundColor: item.color, alignItems: "center", justifyContent: "center" }}>
                     <Text style={{ color: "#fff", fontSize: 20, fontWeight: "700" }}>{item.name.slice(0, 1)}</Text>
                   </View>
                   <View style={{ flex: 1, marginLeft: 11 }}>

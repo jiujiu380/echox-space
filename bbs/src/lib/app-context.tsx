@@ -7,6 +7,7 @@ import type { BootstrapData } from "./api";
 import {
   adminPending as demoPending,
   apps as demoApps,
+  boards as demoBoards,
   checkinInfo as demoCheckin,
   comments as demoComments,
   downloads as demoDownloads,
@@ -25,7 +26,7 @@ import type {
   AdminPendingItem,
   AdminStats,
   AppItem,
-  AppItem as AppRecord,
+  Board,
   CheckinInfo,
   Comment,
   DownloadRecord,
@@ -56,6 +57,7 @@ type AppStateShape = {
   server: string;
   user: User;
   home: HomeData;
+  boards: Board[];
   sources: Source[];
   apps: AppItem[];
   messages: MessageGroup[];
@@ -104,6 +106,7 @@ const initial: AppStateShape = {
   server: DEFAULT_SERVER,
   user: me,
   home: homeData,
+  boards: demoBoards,
   sources: demoSources,
   apps: demoApps,
   messages: demoMessages,
@@ -142,6 +145,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         posts: data.posts ?? s.home.posts,
         config: data.config ?? s.home.config
       },
+      boards: data.boards ?? s.boards,
       sources: data.sources ?? s.sources,
       apps: data.apps ?? s.apps,
       messages: data.messages ?? s.messages,

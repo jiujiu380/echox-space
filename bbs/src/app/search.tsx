@@ -172,7 +172,7 @@ export default function SearchScreen() {
                           onPress={() => router.push({ pathname: "/app/[id]", params: { id: String(app.id) } })}
                           style={{ flexDirection: "row", alignItems: "center", padding: 10, borderRadius: 0, backgroundColor: colors.surface, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.line }}
                         >
-                          <View style={{ width: 46, height: 46, borderRadius: 0, backgroundColor: app.color, alignItems: "center", justifyContent: "center" }}>
+                          <View style={{ width: 46, height: 46, borderRadius: 12, overflow: "hidden", backgroundColor: app.color, alignItems: "center", justifyContent: "center" }}>
                             <Text style={{ color: "#fff", fontSize: 20, fontWeight: "700" }}>{app.name.slice(0, 1)}</Text>
                           </View>
                           <View style={{ flex: 1, marginLeft: 10 }}>

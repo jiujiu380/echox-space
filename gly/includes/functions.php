@@ -333,6 +333,31 @@ function upload_image(array $file, string $subdir = 'uploads'): string
     return trim($subdir, '/') . '/' . date('Ym') . '/' . $name;
 }
 
+function save_data_image(string $data, string $subdir = 'uploads'): string
+{
+    if (!preg_match('#^data:image/(jpeg|png|webp);base64,#i', $data, $match)) {
+        throw new RuntimeException('图片格式不支持，请选择 JPG、PNG 或 WebP');
+    }
+    $binary = base64_decode(substr($data, strpos($data, ',') + 1), true);
+    if ($binary === false || strlen($binary) < 100) {
+        throw new RuntimeException('图片数据不完整');
+    }
+    if (strlen($binary) > 4 * 1024 * 1024) {
+        throw new RuntimeException('单张图片不能超过 4MB');
+    }
+    $ext = strtolower($match[1]) === 'jpeg' ? 'jpg' : strtolower($match[1]);
+    $relativeDir = trim($subdir, '/') . '/' . date('Ym');
+    $dir = GLY_ROOT . '/' . $relativeDir;
+    if (!is_dir($dir) && !mkdir($dir, 0775, true) && !is_dir($dir)) {
+        throw new RuntimeException('图片目录不可写');
+    }
+    $name = date('d') . '-' . bin2hex(random_bytes(7)) . '.' . $ext;
+    if (file_put_contents($dir . '/' . $name, $binary) === false) {
+        throw new RuntimeException('图片保存失败');
+    }
+    return $relativeDir . '/' . $name;
+}
+
 function upload_images(array $files, string $subdir = 'uploads'): array
 {
     $saved = [];

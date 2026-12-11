@@ -8,46 +8,6 @@ import { joinedDays } from "../../lib/format";
 import { useTheme } from "../../lib/theme-context";
 import { mono } from "../../theme";
 
-function InfoRow({
-  label,
-  value,
-  last,
-  onPress,
-  hint
-}: {
-  label: string;
-  value: string;
-  last?: boolean;
-  onPress?: () => void;
-  hint?: string;
-}) {
-  const { colors } = useTheme();
-  return (
-    <Pressable
-      onPress={onPress}
-      disabled={!onPress}
-      style={({ pressed }) => ({
-        flexDirection: "row",
-        alignItems: "center",
-        paddingVertical: 12,
-        paddingHorizontal: 14,
-        borderBottomWidth: last ? 0 : 1,
-        borderBottomColor: colors.line,
-        backgroundColor: pressed ? colors.surfaceAlt : colors.surface
-      })}
-    >
-      <View style={{ width: 76 }}>
-        <Text style={{ fontSize: 9.5, color: colors.faint }}>{label}</Text>
-        {hint ? <Text style={{ fontSize: 8, color: colors.faint, marginTop: 2, opacity: 0.8 }}>{hint}</Text> : null}
-      </View>
-      <Text style={{ flex: 1, fontSize: 12, color: colors.ink, textAlign: "right" }} numberOfLines={2}>
-        {value}
-      </Text>
-      {onPress ? <Ionicons name="chevron-forward" size={12} color={colors.faint} style={{ marginLeft: 7 }} /> : null}
-    </Pressable>
-  );
-}
-
 export default function ProfileScreen() {
   const { colors } = useTheme();
   const router = useRouter();
@@ -176,28 +136,6 @@ export default function ProfileScreen() {
           </View>
         </View>
 
-        <View style={{ paddingHorizontal: 16, marginTop: 14 }}>
-          <View style={{ borderWidth: 1, borderColor: colors.line, backgroundColor: colors.surface }}>
-            <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", paddingHorizontal: 14, paddingVertical: 11, borderBottomWidth: 1, borderBottomColor: colors.line }}>
-              <View style={{ flexDirection: "row", alignItems: "center", gap: 7 }}>
-                <Text style={{ fontSize: 11, fontWeight: "700", color: colors.ink }}>个人资料</Text>
-                <Text style={{ fontSize: 8, letterSpacing: 1.2, color: colors.faint, fontFamily: mono }}>PROFILE DATA</Text>
-              </View>
-              <Pressable onPress={() => router.push("/edit-profile")} style={{ flexDirection: "row", alignItems: "center", gap: 2 }}>
-                <Text style={{ fontSize: 9.5, color: colors.brand, fontWeight: "600" }}>修改</Text>
-                <Ionicons name="arrow-forward" size={10} color={colors.brand} />
-              </Pressable>
-            </View>
-            <InfoRow label="昵称" value={user.name} onPress={() => router.push("/edit-profile")} />
-            <InfoRow label="邮箱" value={user.email || "未绑定"} />
-            <InfoRow label="手机号" value={user.phone || "未填写"} onPress={() => router.push("/edit-profile")} />
-            <InfoRow label="身份" value={user.title || "回声旅人"} />
-            <InfoRow label="等级" value={"LV." + user.level} />
-            <InfoRow label="加入时间" value={user.joinedAt + "（" + days + " 天）"} />
-            <InfoRow label="UID" value={user.uid} last />
-          </View>
-        </View>
-
         <Pressable
           onPress={() => router.push("/vip")}
           style={({ pressed }) => ({
@@ -296,6 +234,8 @@ export default function ProfileScreen() {
         <View style={{ paddingHorizontal: 16, marginTop: 14 }}>
           <View style={{ borderWidth: 1, borderColor: colors.line, backgroundColor: colors.surface }}>
             {[
+              { label: "发布内容", icon: "add-circle-outline" as const, route: "/publish" },
+              { label: "编辑个人资料", icon: "create-outline" as const, route: "/edit-profile" },
               { label: "设置", icon: "settings-outline" as const, route: "/settings" },
               { label: "帮助与反馈", icon: "help-buoy-outline" as const, route: "/help" },
               { label: "浏览记录", icon: "time-outline" as const, route: "/history" },
@@ -323,7 +263,7 @@ export default function ProfileScreen() {
         </View>
 
         <View style={{ alignItems: "center", marginTop: 22 }}>
-          <Text style={{ fontSize: 8, letterSpacing: 2, color: colors.faint }}>ECHO SPACE · V1.2.0</Text>
+          <Text style={{ fontSize: 8, letterSpacing: 2, color: colors.faint }}>ECHO SPACE · V1.3.0</Text>
         </View>
       </ScrollView>
     </Screen>

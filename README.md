@@ -12,9 +12,9 @@ GitHub：[jiujiu380/echox-space](https://github.com/jiujiu380/echox-space)
 | --- | --- | --- |
 | ![首页](docs/screenshots/home.png) | ![夜间首页](docs/screenshots/home-dark.png) | ![我的](docs/screenshots/profile.png) |
 
-| 应用市场 | 编辑资料 | 源码详情 |
+| 应用市场 | 发布内容 | 编辑资料 |
 | --- | --- | --- |
-| ![应用市场](docs/screenshots/app-market.png) | ![编辑资料](docs/screenshots/edit-profile.png) | ![源码详情](docs/screenshots/source-detail.png) |
+| ![应用市场](docs/screenshots/app-market.png) | ![发布内容](docs/screenshots/publish.png) | ![编辑资料](docs/screenshots/edit-profile.png) |
 
 ## 目录
 
@@ -29,9 +29,10 @@ bbscx/
 - 四个主页面：首页、资源、消息、我的
 - 统一顶部栏：Logo 左对齐 + 搜索框 + 消息按钮 + 我的按钮
 - 全站直角设计，无圆角、无悬浮阴影
-- 首页：品牌 Logo、可配置幻灯片、四个快捷入口、帖子广场（下拉刷新 / 启动自动刷新）
+- 首页：左侧 Logo 顶栏、可配置幻灯片、四个快捷入口、帖子广场（下拉刷新 / 启动自动刷新）、发布入口
 - 资源：源码空间瀑布流、应用市场
 - 消息：公告、互动、系统、审核、私信
+- 发布：帖子选择板块，源码发布到源码空间，应用发布到应用市场并选择分类
 - 我的：完整个人资料（昵称/邮箱/手机号/身份/等级/UID/加入时间）、编辑资料与头像上传、会员条、签到、钱包、卡密兑换、排行榜、下载记录、邀请、管理中心
 - 管理中心：管理员 / 审核员三重验证（管理密钥 + 邮箱验证码 + 6 位图形验证码），内置审核队列
 - 日间 / 夜间两套设计系统，跟随系统或手动切换
@@ -67,7 +68,7 @@ npm start
 
 ## 数据与后台
 
-所有 App 内容都存放在 `gly` 的 MySQL 中，网页后台可以查看和修改：
+所有 App 内容都存放在 `gly` 的 MySQL 中，网页后台可以查看和修改；App 内也可以发布内容，进入后台审核队列：
 
 - 首页横幅、快捷按钮、站点配置
 - 帖子正文、多图、板块、作者、置顶与审核

@@ -141,7 +141,7 @@ export default function ResourcesScreen() {
                     <Text style={{ fontSize: 8, color: "rgba(255,255,255,0.36)", fontFamily: mono }}>FEATURED / 01</Text>
                   </View>
                   <View style={{ flexDirection: "row", alignItems: "center", marginTop: 18 }}>
-                    <View style={{ width: 58, height: 58, backgroundColor: featured.color, alignItems: "center", justifyContent: "center", borderWidth: 1, borderColor: "rgba(255,255,255,0.22)" }}>
+                    <View style={{ width: 58, height: 58, borderRadius: 16, overflow: "hidden", backgroundColor: featured.color, alignItems: "center", justifyContent: "center", borderWidth: 1, borderColor: "rgba(255,255,255,0.22)" }}>
                       <Text style={{ color: "#fff", fontSize: 26, fontWeight: "700" }}>{featured.name.slice(0, 1)}</Text>
                     </View>
                     <View style={{ flex: 1, marginLeft: 12 }}>
