@@ -1,7 +1,7 @@
 import { Ionicons } from "@expo/vector-icons";
 import { LinearGradient } from "expo-linear-gradient";
 import { useLocalSearchParams } from "expo-router";
-import React from "react";
+import React, { useEffect, useState } from "react";
 import {
   Image,
   Linking,
@@ -19,6 +19,7 @@ import { compact, initial } from "../../lib/format";
 import { mix } from "../../theme";
 import { useTheme } from "../../lib/theme-context";
 import { useToast } from "../../lib/toast";
+import type { AppItem } from "../../lib/types";
 
 function Stars({ rating }: { rating: number }) {
   const { colors } = useTheme();
@@ -41,7 +42,25 @@ export default function AppDetailScreen() {
   const { colors } = useTheme();
   const toast = useToast();
   const { apps, recordDownload, online } = useApp();
-  const app = apps.find((item) => String(item.id) === String(id));
+  const baseApp = apps.find((item) => String(item.id) === String(id));
+  const [remoteApp, setRemoteApp] = useState<AppItem | null>(null);
+  const app = remoteApp ?? baseApp;
+
+  useEffect(() => {
+    if (!online || !id) return;
+    let alive = true;
+    api
+      .appDetail(Number(id))
+      .then((res) => {
+        if (!alive) return;
+        setRemoteApp(res.app);
+        api.addHistory("app", res.app.id, res.app.name).catch(() => {});
+      })
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, [id, online]);
 
   if (!app) {
     return (

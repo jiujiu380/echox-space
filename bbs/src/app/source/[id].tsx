@@ -1,7 +1,7 @@
 import { Ionicons } from "@expo/vector-icons";
 import { LinearGradient } from "expo-linear-gradient";
 import { useLocalSearchParams, useRouter } from "expo-router";
-import React from "react";
+import React, { useEffect, useState } from "react";
 import {
   Image,
   Linking,
@@ -19,6 +19,7 @@ import { compact, fullDate } from "../../lib/format";
 import { useTheme } from "../../lib/theme-context";
 import { useToast } from "../../lib/toast";
 import { mono } from "../../theme";
+import type { Source } from "../../lib/types";
 
 export default function SourceDetailScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -26,7 +27,25 @@ export default function SourceDetailScreen() {
   const { colors } = useTheme();
   const toast = useToast();
   const { sources, recordDownload, online } = useApp();
-  const source = sources.find((item) => String(item.id) === String(id));
+  const baseSource = sources.find((item) => String(item.id) === String(id));
+  const [remoteSource, setRemoteSource] = useState<Source | null>(null);
+  const source = remoteSource ?? baseSource;
+
+  useEffect(() => {
+    if (!online || !id) return;
+    let alive = true;
+    api
+      .sourceDetail(Number(id))
+      .then((res) => {
+        if (!alive) return;
+        setRemoteSource(res.source);
+        api.addHistory("source", res.source.id, res.source.title).catch(() => {});
+      })
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, [id, online]);
 
   if (!source) {
     return (

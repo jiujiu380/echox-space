@@ -44,6 +44,8 @@ function admin_nav(): array
         ]],
         ['group' => '内容', 'items' => [
             ['posts.php', '帖子管理', 'message'],
+            ['comments.php', '评论管理', 'message'],
+            ['boards.php', '板块管理', 'file'],
             ['sources.php', '源码空间', 'box'],
             ['apps.php', '应用市场', 'grid'],
         ]],

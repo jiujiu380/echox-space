@@ -333,6 +333,30 @@ function upload_image(array $file, string $subdir = 'uploads'): string
     return trim($subdir, '/') . '/' . date('Ym') . '/' . $name;
 }
 
+function upload_images(array $files, string $subdir = 'uploads'): array
+{
+    $saved = [];
+    if (!isset($files['name'])) {
+        return $saved;
+    }
+    $names = is_array($files['name']) ? $files['name'] : [$files['name']];
+    $tmpNames = is_array($files['tmp_name']) ? $files['tmp_name'] : [$files['tmp_name']];
+    $errors = is_array($files['error']) ? $files['error'] : [$files['error']];
+    $sizes = is_array($files['size']) ? $files['size'] : [$files['size']];
+    foreach ($names as $index => $name) {
+        if ((int) ($errors[$index] ?? UPLOAD_ERR_NO_FILE) === UPLOAD_ERR_NO_FILE || $name === '') {
+            continue;
+        }
+        $saved[] = upload_image([
+            'name' => $name,
+            'tmp_name' => $tmpNames[$index] ?? '',
+            'error' => $errors[$index] ?? UPLOAD_ERR_NO_FILE,
+            'size' => $sizes[$index] ?? 0,
+        ], $subdir);
+    }
+    return $saved;
+}
+
 function send_email_code(string $email, string $purpose, string $code): bool
 {
     $site = setting('site_name', '回声空间');

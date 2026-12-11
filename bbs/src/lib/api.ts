@@ -6,6 +6,7 @@ import type {
   CheckinInfo,
   Comment,
   DownloadRecord,
+  HistoryItem,
   InviteInfo,
   MessageGroup,
   NotificationItem,
@@ -144,6 +145,9 @@ export const api = {
   markRead: (kind: string) => request<{ ok: boolean }>("markRead", { method: "POST", body: { kind } }),
   vipOrder: (planId: number) =>
     request<{ ok: boolean; payUrl?: string }>("vipOrder", { method: "POST", body: { planId } }),
+  history: () => request<HistoryItem[]>("history"),
+  addHistory: (type: string, itemId: number, title: string) =>
+    request<{ ok: boolean }>("addHistory", { method: "POST", body: { type, itemId, title } }),
   withdraw: (amount: number, channel: string) =>
     request<{ ok: boolean }>("withdraw", { method: "POST", body: { amount, channel } })
 };

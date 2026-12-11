@@ -46,6 +46,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
             }
             $shotsRaw = trim((string) ($_POST['screenshots'] ?? ''));
             $shots = $shotsRaw === '' ? [] : array_values(array_filter(array_map('trim', preg_split('/\R/', $shotsRaw))));
+            $shots = array_values(array_unique(array_merge($shots, upload_images($_FILES['screenshots_files'] ?? [], 'uploads/sources'))));
             $status = in_array($_POST['status'] ?? '', ['published', 'pending', 'rejected'], true) ? (string) $_POST['status'] : 'published';
             $payload = [
                 $userId,
@@ -208,10 +209,16 @@ render_header('源码空间', '管理源码作品、封面与下载地址');
       <div class="field" style="margin-top:12px"><label>标签（英文逗号分隔）</label><input type="text" name="tags" value="<?= e($edit['tags'] ?? '') ?>" placeholder="PHP, MySQL, 开源"></div>
       <div class="field" style="margin-top:12px"><label>简介</label><textarea name="description"><?= e($edit['description'] ?? '') ?></textarea></div>
       <div class="field" style="margin-top:12px"><label>下载地址</label><input type="text" name="download_url" value="<?= e($edit['download_url'] ?? '') ?>" placeholder="https://..."></div>
-      <div class="field" style="margin-top:12px"><label>预览图（每行一个地址）</label><textarea name="screenshots" style="min-height:70px"><?php
-        $shots = json_decode((string) ($edit['screenshots'] ?? '[]'), true);
-        echo e(is_array($shots) ? implode("\n", $shots) : '');
-      ?></textarea></div>
+      <div class="field" style="margin-top:12px"><label>预览图</label>
+        <?php $shots = json_decode((string) ($edit['screenshots'] ?? '[]'), true); if (is_array($shots) && $shots): ?>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:7px">
+            <?php foreach ($shots as $shot): ?><img src="<?= e(asset_url($shot)) ?>" style="width:66px;height:66px;object-fit:cover;border:1px solid var(--line)" alt=""><?php endforeach; ?>
+          </div>
+        <?php endif; ?>
+        <input type="file" name="screenshots_files[]" accept="image/*" multiple>
+        <textarea name="screenshots" style="min-height:70px;margin-top:7px" placeholder="每行一个图片地址"><?= e(is_array($shots) ? implode("\n", $shots) : '') ?></textarea>
+        <div class="help">上传的新图片会追加到列表；删除图片请删掉对应行。</div>
+      </div>
       <div class="field" style="margin-top:12px"><label>状态</label>
         <select name="status">
           <?php foreach (['published' => '已发布', 'pending' => '待审核', 'rejected' => '已驳回'] as $key => $label): ?>

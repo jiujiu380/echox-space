@@ -237,3 +237,11 @@ export type HomeData = {
   posts: Post[];
   config: SiteConfig;
 };
+
+export type HistoryItem = {
+  id: number;
+  type: "post" | "source" | "app";
+  itemId: number;
+  title: string;
+  createdAt: string;
+};

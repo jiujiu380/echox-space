@@ -1,25 +1,48 @@
 import { Ionicons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { Image, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { EmptyState, PageHeader, Screen } from "../components/ui";
+import { api } from "../lib/api";
 import { useApp } from "../lib/app-context";
 import { timeAgo } from "../lib/format";
 import { useTheme } from "../lib/theme-context";
 import { useToast } from "../lib/toast";
+import type { Img } from "../lib/types";
+
+type HistoryRow = { kind: "post" | "source" | "app"; id: number; title: string; time: string; cover?: Img };
 
 export default function HistoryScreen() {
   const { colors } = useTheme();
   const router = useRouter();
   const toast = useToast();
-  const { home, sources, apps } = useApp();
+  const { home, sources, apps, online } = useApp();
 
-  const items = [
+  const demoItems = [
     { kind: "post" as const, id: home.posts[0]?.id ?? 0, title: home.posts[0]?.content ?? "", time: new Date(Date.now() - 1000 * 60 * 18).toISOString(), cover: home.posts[0]?.images[0] },
     { kind: "source" as const, id: sources[1]?.id ?? 0, title: sources[1]?.title ?? "", time: new Date(Date.now() - 1000 * 60 * 80).toISOString(), cover: sources[1]?.cover },
     { kind: "app" as const, id: apps[0]?.id ?? 0, title: apps[0]?.name ?? "", time: new Date(Date.now() - 1000 * 60 * 60 * 5).toISOString(), cover: apps[0]?.icon },
     { kind: "source" as const, id: sources[2]?.id ?? 0, title: sources[2]?.title ?? "", time: new Date(Date.now() - 1000 * 60 * 60 * 26).toISOString(), cover: sources[2]?.cover }
   ].filter((item) => item.id);
+  const [items, setItems] = useState<HistoryRow[]>(demoItems);
+
+  useEffect(() => {
+    if (!online) {
+      setItems(demoItems);
+      return;
+    }
+    api.history()
+      .then((rows) => {
+        setItems(rows.map((row) => ({
+          kind: row.type as HistoryRow["kind"],
+          id: row.itemId,
+          title: row.title,
+          time: row.createdAt,
+          cover: undefined
+        })));
+      })
+      .catch(() => {});
+  }, [online]);
 
   return (
     <Screen edges={["top", "bottom"]}>
@@ -27,7 +50,7 @@ export default function HistoryScreen() {
         title="浏览记录"
         subtitle="最近看过的帖子、源码与应用"
         right={
-          <Pressable onPress={() => toast.show("浏览记录已清空", "trash-outline")} style={{ height: 30, paddingHorizontal: 10, borderRadius: 0, backgroundColor: colors.surface, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.line, alignItems: "center", justifyContent: "center" }}>
+          <Pressable onPress={() => { setItems([]); toast.show("浏览记录已清空", "trash-outline"); }} style={{ height: 30, paddingHorizontal: 10, borderRadius: 0, backgroundColor: colors.surface, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.line, alignItems: "center", justifyContent: "center" }}>
             <Text style={{ fontSize: 10, color: colors.sub }}>清空</Text>
           </Pressable>
         }
@@ -35,9 +58,9 @@ export default function HistoryScreen() {
       <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingHorizontal: 18, paddingTop: 6, paddingBottom: 36 }}>
         {items.length ? (
           <View style={{ gap: 8 }}>
-            {items.map((item) => (
+            {items.map((item, index) => (
               <Pressable
-                key={item.kind + item.id}
+                key={item.kind + "-" + item.id + "-" + index}
                 onPress={() =>
                   router.push(
                     item.kind === "post"

@@ -95,7 +95,7 @@ function posts_query(int $limit, int $offset = 0): array
         FROM posts p
         INNER JOIN users u ON u.id = p.user_id
         INNER JOIN boards b ON b.id = p.board_id
-        WHERE p.status = "published"
+        WHERE p.status = "published" AND b.status = 1
         ORDER BY p.is_pinned DESC, p.created_at DESC
         LIMIT ' . $limit . ' OFFSET ' . $offset);
     $stmt->execute();
@@ -978,7 +978,18 @@ try {
             $user = require_user();
             $stmt = db()->prepare('SELECT * FROM browse_history WHERE user_id = ? ORDER BY id DESC LIMIT 50');
             $stmt->execute([(int) $user['id']]);
-            json_out($stmt->fetchAll());
+            $rows = $stmt->fetchAll();
+            $out = [];
+            foreach ($rows as $row) {
+                $out[] = [
+                    'id' => (int) $row['id'],
+                    'type' => (string) $row['item_type'],
+                    'itemId' => (int) $row['item_id'],
+                    'title' => (string) $row['title'],
+                    'createdAt' => format_dt($row['created_at']),
+                ];
+            }
+            json_out($out);
         }
 
         case 'addHistory': {

@@ -36,6 +36,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
             }
             $shotsRaw = trim((string) ($_POST['screenshots'] ?? ''));
             $shots = $shotsRaw === '' ? [] : array_values(array_filter(array_map('trim', preg_split('/\R/', $shotsRaw))));
+            $shots = array_values(array_unique(array_merge($shots, upload_images($_FILES['screenshots_files'] ?? [], 'uploads/apps'))));
             $status = in_array($_POST['status'] ?? '', ['published', 'pending', 'rejected'], true) ? (string) $_POST['status'] : 'published';
             $userId = (int) ($_POST['user_id'] ?? 0);
             if ($userId <= 0) {
@@ -210,10 +211,16 @@ render_header('应用市场', '上架应用、维护图标与版本信息');
       </div>
       <div class="field" style="margin-top:12px"><label>应用介绍</label><textarea name="description"><?= e($edit['description'] ?? '') ?></textarea></div>
       <div class="field" style="margin-top:12px"><label>下载地址</label><input type="text" name="download_url" value="<?= e($edit['download_url'] ?? '') ?>" placeholder="https://..."></div>
-      <div class="field" style="margin-top:12px"><label>截图（每行一个地址）</label><textarea name="screenshots" style="min-height:70px"><?php
-        $shots = json_decode((string) ($edit['screenshots'] ?? '[]'), true);
-        echo e(is_array($shots) ? implode("\n", $shots) : '');
-      ?></textarea></div>
+      <div class="field" style="margin-top:12px"><label>应用截图</label>
+        <?php $shots = json_decode((string) ($edit['screenshots'] ?? '[]'), true); if (is_array($shots) && $shots): ?>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:7px">
+            <?php foreach ($shots as $shot): ?><img src="<?= e(asset_url($shot)) ?>" style="width:58px;height:100px;object-fit:cover;border:1px solid var(--line)" alt=""><?php endforeach; ?>
+          </div>
+        <?php endif; ?>
+        <input type="file" name="screenshots_files[]" accept="image/*" multiple>
+        <textarea name="screenshots" style="min-height:70px;margin-top:7px" placeholder="每行一个图片地址"><?= e(is_array($shots) ? implode("\n", $shots) : '') ?></textarea>
+        <div class="help">上传的新截图会追加到列表，App 应用详情会自动展示。</div>
+      </div>
       <div class="form-actions"><button class="btn btn-primary" type="submit"><?= $edit ? '保存修改' : '创建应用' ?></button></div>
     </form>
   </div>

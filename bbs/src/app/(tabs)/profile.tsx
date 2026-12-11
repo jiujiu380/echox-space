@@ -323,7 +323,7 @@ export default function ProfileScreen() {
         </View>
 
         <View style={{ alignItems: "center", marginTop: 22 }}>
-          <Text style={{ fontSize: 8, letterSpacing: 2, color: colors.faint }}>ECHO SPACE · V1.1.0</Text>
+          <Text style={{ fontSize: 8, letterSpacing: 2, color: colors.faint }}>ECHO SPACE · V1.2.0</Text>
         </View>
       </ScrollView>
     </Screen>

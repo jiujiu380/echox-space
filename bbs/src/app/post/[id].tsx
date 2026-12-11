@@ -1,6 +1,6 @@
 import { Ionicons } from "@expo/vector-icons";
 import { useLocalSearchParams } from "expo-router";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   Image,
   KeyboardAvoidingView,
@@ -14,20 +14,42 @@ import {
   View
 } from "react-native";
 import { Avatar, EmptyState, LevelBadge, Metric, PageHeader, RolePill, Screen } from "../../components/ui";
+import { api } from "../../lib/api";
 import { useApp } from "../../lib/app-context";
 import { compact, fullDate, timeAgo } from "../../lib/format";
 import { useTheme } from "../../lib/theme-context";
 import { useToast } from "../../lib/toast";
+import type { Comment, Post } from "../../lib/types";
 
 export default function PostDetailScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const { colors } = useTheme();
   const toast = useToast();
-  const { home, comments, toggleLike, addComment, user } = useApp();
-  const post = home.posts.find((item) => String(item.id) === String(id));
-  const list = comments.filter((c) => String(c.postId) === String(id));
+  const { home, comments, toggleLike, addComment, user, online } = useApp();
+  const basePost = home.posts.find((item) => String(item.id) === String(id));
+  const [remotePost, setRemotePost] = useState<Post | null>(null);
+  const [remoteComments, setRemoteComments] = useState<Comment[] | null>(null);
+  const post = remotePost ?? basePost;
+  const list = remoteComments ?? comments.filter((c) => String(c.postId) === String(id));
   const [text, setText] = useState("");
   const [sending, setSending] = useState(false);
+
+  useEffect(() => {
+    if (!online || !id) return;
+    let alive = true;
+    api
+      .postDetail(Number(id))
+      .then((res) => {
+        if (!alive) return;
+        setRemotePost(res.post);
+        setRemoteComments(res.comments);
+        api.addHistory("post", res.post.id, res.post.content.slice(0, 40)).catch(() => {});
+      })
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, [id, online]);
 
   if (!post) {
     return (
@@ -38,10 +60,33 @@ export default function PostDetailScreen() {
     );
   }
 
+  const onLike = () => {
+    if (!post) return;
+    toggleLike(post.id);
+    if (remotePost) {
+      const liked = !remotePost.liked;
+      setRemotePost({ ...remotePost, liked, likes: Math.max(0, remotePost.likes + (liked ? 1 : -1)) });
+    }
+  };
+
   const send = async () => {
-    if (!text.trim() || sending) return;
+    if (!post || !text.trim() || sending) return;
     setSending(true);
-    await addComment(post.id, text);
+    const body = text.trim();
+    if (remoteComments) {
+      const local: Comment = {
+        id: Date.now(),
+        postId: post.id,
+        author: user,
+        content: body,
+        createdAt: new Date().toISOString(),
+        ipProvince: "本机",
+        likes: 0
+      };
+      setRemoteComments([...remoteComments, local]);
+      if (remotePost) setRemotePost({ ...remotePost, commentCount: remotePost.commentCount + 1 });
+    }
+    await addComment(post.id, body);
     setText("");
     setSending(false);
     toast.show("评论已发布", "chatbubble-ellipses-outline");
@@ -134,7 +179,7 @@ export default function PostDetailScreen() {
                 borderColor: colors.line
               }}
             >
-              <Pressable onPress={() => toggleLike(post.id)} style={{ flexDirection: "row", alignItems: "center", gap: 6, marginRight: 26 }}>
+              <Pressable onPress={onLike} style={{ flexDirection: "row", alignItems: "center", gap: 6, marginRight: 26 }}>
                 <Ionicons name={post.liked ? "heart" : "heart-outline"} size={20} color={post.liked ? colors.danger : colors.sub} />
                 <Text style={{ fontSize: 12.5, color: post.liked ? colors.danger : colors.sub }}>{compact(post.likes)}</Text>
               </Pressable>

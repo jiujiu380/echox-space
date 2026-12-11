@@ -155,7 +155,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       pending: data.pending ?? s.pending,
       adminStats: data.adminStats ?? s.adminStats,
       redeemRecords: data.redeemRecords ?? s.redeemRecords,
-      signedIn: Boolean(data.user) || s.signedIn
+      signedIn: Boolean(data.user)
     }));
   }, []);
 
