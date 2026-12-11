@@ -92,6 +92,14 @@ function public_user(array $row): array
     ];
 }
 
+function public_me(array $row): array
+{
+    $data = public_user($row);
+    $data['email'] = (string) ($row['email'] ?? '');
+    $data['phone'] = (string) ($row['phone'] ?? '');
+    return $data;
+}
+
 function user_from_join(array $row): array
 {
     return [
