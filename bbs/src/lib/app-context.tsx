@@ -2,7 +2,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import Constants from "expo-constants";
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { AppState } from "react-native";
-import { api, configure, setAdminToken } from "./api";
+import { api, configure, normalizeServerUrl, setAdminToken } from "./api";
 import type { BootstrapData } from "./api";
 import {
   adminPending as demoPending,
@@ -54,6 +54,7 @@ type AppStateShape = {
   ready: boolean;
   signedIn: boolean;
   online: boolean;
+  lastError: string;
   server: string;
   user: User;
   home: HomeData;
@@ -103,7 +104,8 @@ const initial: AppStateShape = {
   ready: false,
   signedIn: true,
   online: false,
-  server: DEFAULT_SERVER,
+  lastError: "",
+  server: normalizeServerUrl(DEFAULT_SERVER),
   user: me,
   home: homeData,
   boards: demoBoards,
@@ -138,6 +140,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     setState((s) => ({
       ...s,
       online: true,
+      lastError: "",
       user: data.user ?? s.user,
       home: {
         banners: data.banners ?? s.home.banners,
@@ -170,8 +173,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         const data = await api.bootstrap();
         apply(data);
         lastSync.current = Date.now();
-      } catch {
-        setState((s) => ({ ...s, online: false }));
+      } catch (error) {
+        setState((s) => ({ ...s, online: false, lastError: (error as Error).message || "连接失败" }));
       }
     },
     [apply]
@@ -199,7 +202,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         } catch {
           storedProfile = null;
         }
-        const server = storedServer || DEFAULT_SERVER;
+        const server = normalizeServerUrl(storedServer || DEFAULT_SERVER);
         configure(server, token);
         setState((s) => ({ ...s, server, ready: true, signedIn: s.signedIn, user: storedProfile ?? s.user }));
         if (server) {
@@ -227,18 +230,19 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 
   const setServer = useCallback(
     async (url: string) => {
-      const clean = url.trim().replace(/\/+$/, "");
+      const clean = normalizeServerUrl(url);
       await AsyncStorage.setItem(SERVER_KEY, clean);
       await AsyncStorage.removeItem(TOKEN_KEY);
       configure(clean, "");
-      setState((s) => ({ ...s, server: clean, online: false, signedIn: true }));
+      setState((s) => ({ ...s, server: clean, online: false, signedIn: true, lastError: "" }));
       if (!clean) return false;
       try {
         const data = await api.bootstrap();
         apply(data);
         lastSync.current = Date.now();
         return true;
-      } catch {
+      } catch (error) {
+        setState((s) => ({ ...s, online: false, lastError: (error as Error).message || "连接失败" }));
         return false;
       }
     },

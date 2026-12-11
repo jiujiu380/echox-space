@@ -16,6 +16,14 @@ GitHub：[jiujiu380/echox-space](https://github.com/jiujiu380/echox-space)
 | --- | --- | --- |
 | ![应用市场](docs/screenshots/app-market.png) | ![发布内容](docs/screenshots/publish.png) | ![编辑资料](docs/screenshots/edit-profile.png) |
 
+### 连接失败排查
+
+1. 浏览器打开 `https://你的域名/gly/api/index.php?action=bootstrap`，应返回 JSON；跳到 install.php 说明后台未安装。
+2. App 服务器地址填 `gly` 目录，例如 `https://你的域名/gly`，带不带 `/api` 都可以。
+3. 服务器是 HTTP 时，地址必须写完整的 `http://`；v1.4.0 起 Android 已允许明文 HTTP。
+4. 设置页会显示具体失败原因：超时、HTTP 404、后台未安装、返回 HTML 或网络请求失败。
+5. 连接成功后 App 会跳转登录页，这是正常现象；用安装后台时创建的管理员邮箱和密码登录。
+
 ## 目录
 
 ```

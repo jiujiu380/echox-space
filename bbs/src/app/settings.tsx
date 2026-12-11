@@ -19,7 +19,7 @@ export default function SettingsScreen() {
   const { colors, mode, setMode } = useTheme();
   const toast = useToast();
   const router = useRouter();
-  const { server, setServer, online, signedIn, signOut, user, refresh } = useApp();
+  const { server, setServer, online, signedIn, signOut, user, refresh, lastError } = useApp();
   const [value, setValue] = useState(server);
   const [saving, setSaving] = useState(false);
 
@@ -91,7 +91,7 @@ export default function SettingsScreen() {
         <View style={{ borderRadius: 0, backgroundColor: colors.surface, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.line, padding: 14 }}>
           <View style={{ flexDirection: "row", alignItems: "center", gap: 6, marginBottom: 8 }}>
             <View style={{ width: 5, height: 5, borderRadius: 0, backgroundColor: online ? colors.success : colors.warning }} />
-            <Text style={{ fontSize: 9.5, color: colors.faint }}>{online ? "已连接 · " + server : server ? "未连接，检查地址后重试" : "本地演示数据（未连接服务器）"}</Text>
+            <Text style={{ fontSize: 9.5, color: colors.faint }}>{online ? "已连接 · " + server : server ? "未连接 · " + (lastError || "检查地址后重试") : "本地演示数据（未连接服务器）"}</Text>
           </View>
           <TextInput
             value={value}
@@ -124,7 +124,7 @@ export default function SettingsScreen() {
             </Pressable>
           </View>
           <Text style={{ fontSize: 9, lineHeight: 15, color: colors.faint, marginTop: 9 }}>
-            填写 gly 后台的访问地址（不含 /api）。留空则使用内置演示数据，方便预览界面。
+            填写 gly 后台地址，支持 http/https；带不带 /api 都可以，App 会自动补全。留空则使用内置演示数据。
           </Text>
         </View>
 

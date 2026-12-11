@@ -52,8 +52,17 @@ let serverUrl = "";
 let authToken = "";
 let adminToken = "";
 
+export function normalizeServerUrl(input: string): string {
+  let value = input.trim();
+  if (!value) return "";
+  if (!/^https?:\/\//i.test(value)) value = "https://" + value;
+  value = value.replace(/\/+$/, "");
+  value = value.replace(/\/api(?:\/index\.php)?$/i, "");
+  return value;
+}
+
 export function configure(server: string, token: string) {
-  serverUrl = server.trim().replace(/\/+$/, "");
+  serverUrl = normalizeServerUrl(server);
   authToken = token;
 }
 
@@ -86,26 +95,37 @@ async function request<T>(
     }
   }
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 9000);
+  const timer = setTimeout(() => controller.abort(), 20000);
   try {
-    const res = await fetch(serverUrl + "/api/index.php?" + params.toString(), {
-      method: options?.method ?? "GET",
-      headers: {
-        Accept: "application/json",
-        "Content-Type": "application/json",
-        ...(authToken ? { Authorization: "Bearer " + authToken } : {}),
-        ...(adminToken ? { "X-Admin-Token": adminToken } : {})
-      },
-      body: options?.method === "POST" ? JSON.stringify(options.body ?? {}) : undefined,
-      signal: controller.signal
-    });
-    if (!res.ok) throw new Error("HTTP " + res.status);
+    let res: Response;
+    try {
+      res = await fetch(serverUrl + "/api/index.php?" + params.toString(), {
+        method: options?.method ?? "GET",
+        headers: {
+          Accept: "application/json",
+          "Content-Type": "application/json",
+          ...(authToken ? { Authorization: "Bearer " + authToken } : {}),
+          ...(adminToken ? { "X-Admin-Token": adminToken } : {})
+        },
+        body: options?.method === "POST" ? JSON.stringify(options.body ?? {}) : undefined,
+        signal: controller.signal
+      });
+    } catch (error) {
+      if ((error as Error).name === "AbortError") {
+        throw new Error("连接超时，请检查域名、端口或服务器响应速度");
+      }
+      throw new Error("网络请求失败：请检查域名、端口和 HTTPS 证书；如果服务器是 HTTP，请写完整的 http:// 地址并安装 v1.4+");
+    }
+    if (!res.ok) throw new Error("接口返回 HTTP " + res.status + "，请确认地址指向 gly 目录");
     const text = await res.text();
+    if (/^\s*<!doctype|^\s*<html/i.test(text) || /install\.php/i.test(res.url)) {
+      throw new Error("后台尚未安装或地址错误，请先访问 gly/install.php 完成安装");
+    }
     let json: Envelope<T>;
     try {
       json = JSON.parse(text) as Envelope<T>;
     } catch {
-      throw new Error("接口返回格式不正确");
+      throw new Error("接口返回的不是 JSON，请检查服务器地址与伪静态配置");
     }
     if (json.code !== 0) throw new Error(json.msg || "请求失败");
     return json.data as T;
