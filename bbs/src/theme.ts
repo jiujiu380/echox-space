@@ -34,85 +34,79 @@ export type Palette = {
 };
 
 export const lightColors: Palette = {
-  bg: "#F3F6FB",
-  bgTop: "#E9F1FF",
+  bg: "#F1F1EC",
+  bgTop: "#E8E8E2",
   surface: "#FFFFFF",
-  surfaceAlt: "#F7F9FD",
-  surfaceInk: "#0B1524",
-  ink: "#0B1524",
-  sub: "#5B6B81",
-  faint: "#8C9AAE",
-  line: "#E7ECF4",
-  lineStrong: "#D7E0EE",
+  surfaceAlt: "#F7F7F3",
+  surfaceInk: "#0A1018",
+  ink: "#0A1018",
+  sub: "#53606D",
+  faint: "#85909B",
+  line: "#D8DCD8",
+  lineStrong: "#BCC3BF",
   brand: "#2E8BFF",
-  brandDeep: "#0F62D6",
-  brandSoft: "#EAF2FF",
-  brandGhost: "rgba(46,139,255,0.10)",
+  brandDeep: "#0B5BD3",
+  brandSoft: "#E8F1FF",
+  brandGhost: "rgba(46,139,255,0.14)",
   onBrand: "#FFFFFF",
-  navy: "#0B1A2E",
-  navySoft: "#E8EEF8",
-  danger: "#E5484D",
-  dangerSoft: "#FDECEC",
-  success: "#0F9F6E",
-  successSoft: "#E7F7F1",
-  warning: "#B7791F",
-  gold: "#B98A3E",
-  goldSoft: "#FBF3E4",
-  tabInactive: "#94A1B3",
-  overlay: "rgba(9,17,30,0.42)",
-  skeleton: "#E9EEF6"
+  navy: "#0A1624",
+  navySoft: "#E6E9E4",
+  danger: "#D83A3A",
+  dangerSoft: "#FBE9E9",
+  success: "#0C8A5F",
+  successSoft: "#E3F4EC",
+  warning: "#A56A17",
+  gold: "#9C7434",
+  goldSoft: "#F5EEDF",
+  tabInactive: "#8A949E",
+  overlay: "rgba(6,12,18,0.55)",
+  skeleton: "#E4E6E1"
 };
 
 export const darkColors: Palette = {
-  bg: "#060A11",
-  bgTop: "#0B1626",
-  surface: "#0D141F",
-  surfaceAlt: "#121B28",
-  surfaceInk: "#F4F8FE",
-  ink: "#F4F8FE",
-  sub: "#9AABC2",
-  faint: "#6C7E96",
-  line: "#1A2433",
-  lineStrong: "#28364A",
+  bg: "#07090C",
+  bgTop: "#0B0E12",
+  surface: "#0E1216",
+  surfaceAlt: "#14181D",
+  surfaceInk: "#F4F6F8",
+  ink: "#F4F6F8",
+  sub: "#A0AAB5",
+  faint: "#6E7883",
+  line: "#252B33",
+  lineStrong: "#3A424C",
   brand: "#4D9CFF",
   brandDeep: "#8CBEFF",
-  brandSoft: "#10243E",
-  brandGhost: "rgba(77,156,255,0.12)",
+  brandSoft: "#0D2036",
+  brandGhost: "rgba(77,156,255,0.18)",
   onBrand: "#04101F",
   navy: "#EAF2FF",
-  navySoft: "#172232",
+  navySoft: "#1A1F25",
   danger: "#FF6B6E",
   dangerSoft: "#33191C",
   success: "#3AD6A2",
   successSoft: "#102A23",
   warning: "#E2B25F",
-  gold: "#E8BE79",
-  goldSoft: "#2A2113",
-  tabInactive: "#66788F",
-  overlay: "rgba(0,0,0,0.55)",
-  skeleton: "#16202E"
+  gold: "#D9B57B",
+  goldSoft: "#241E14",
+  tabInactive: "#6D7883",
+  overlay: "rgba(0,0,0,0.65)",
+  skeleton: "#1A2027"
 };
 
-export const radius = { xs: 8, sm: 12, md: 16, lg: 20, xl: 26, pill: 999 };
+/** 全站直角设计：所有容器、按钮、输入框都不使用圆角 */
+export const radius = { xs: 0, sm: 0, md: 0, lg: 0, xl: 0, pill: 0 };
 
-export const brandGradient = ["#2E8BFF", "#0F62D6"] as const;
-export const navyGradient = ["#0B1A2E", "#123C72"] as const;
+export const brandGradient = ["#2E8BFF", "#0B5BD3"] as const;
+export const navyGradient = ["#0A1624", "#123C72"] as const;
+
+export const mono = Platform.select({ ios: "Menlo", android: "monospace", default: "monospace" }) as string;
 
 export function paletteOf(scheme: Scheme): Palette {
   return scheme === "dark" ? darkColors : lightColors;
 }
 
-export function shadowStyle(scheme: Scheme, level: 1 | 2 | 3 = 1) {
-  if (Platform.OS === "android") {
-    return { elevation: level === 1 ? 2 : level === 2 ? 6 : 12 };
-  }
-  const opacity = scheme === "dark" ? 0.45 : level === 1 ? 0.05 : level === 2 ? 0.08 : 0.12;
-  return {
-    shadowColor: "#081426",
-    shadowOpacity: opacity,
-    shadowRadius: level === 1 ? 10 : level === 2 ? 18 : 28,
-    shadowOffset: { width: 0, height: level === 1 ? 3 : level === 2 ? 8 : 14 }
-  };
+export function shadowStyle(_scheme: Scheme, _level: 1 | 2 | 3 = 1) {
+  return {};
 }
 
 export function withAlpha(hex: string, alpha: number): string {

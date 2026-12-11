@@ -23,17 +23,13 @@ export default function InviteScreen() {
     <Screen edges={["top", "bottom"]}>
       <PageHeader title="邀请有奖" subtitle="和喜欢的人，待在同一个回声里" />
       <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingHorizontal: 18, paddingTop: 6, paddingBottom: 36 }}>
-        <View style={{ borderRadius: 24, overflow: "hidden" }}>
+        <View style={{ borderRadius: 0, overflow: "hidden" }}>
           <LinearGradient
             colors={["#0B1A2E", "#11417A"]}
             start={{ x: 0, y: 0 }}
             end={{ x: 1, y: 1 }}
             style={{ padding: 20 }}
           >
-            <View pointerEvents="none" style={StyleSheet.absoluteFill}>
-              <View style={{ position: "absolute", right: -50, top: -50, width: 210, height: 210, borderRadius: 105, borderWidth: 1, borderColor: "rgba(255,255,255,0.12)" }} />
-              <View style={{ position: "absolute", right: 10, top: 0, width: 120, height: 120, borderRadius: 60, borderWidth: 1, borderColor: "rgba(255,255,255,0.08)" }} />
-            </View>
             <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
               <Ionicons name="gift" size={15} color="#8FC1FF" />
               <Text style={{ fontSize: 10, letterSpacing: 2, color: "rgba(226,239,255,0.7)", fontWeight: "700" }}>INVITE & EARN</Text>
@@ -53,13 +49,13 @@ export default function InviteScreen() {
           </LinearGradient>
         </View>
 
-        <View style={{ marginTop: 14, padding: 16, borderRadius: 20, backgroundColor: colors.surface, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.line }}>
+        <View style={{ marginTop: 14, padding: 16, borderRadius: 0, backgroundColor: colors.surface, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.line }}>
           <Text style={{ fontSize: 10.5, color: colors.faint }}>我的邀请码</Text>
           <View style={{ flexDirection: "row", alignItems: "center", marginTop: 7 }}>
             <Text style={{ flex: 1, fontSize: 25, fontWeight: "700", color: colors.ink, letterSpacing: 3 }}>{invite.code}</Text>
             <Pressable
               onPress={() => copy(invite.code, "邀请码")}
-              style={{ width: 36, height: 36, borderRadius: 12, backgroundColor: colors.brandSoft, alignItems: "center", justifyContent: "center" }}
+              style={{ width: 36, height: 36, borderRadius: 0, backgroundColor: colors.brandSoft, alignItems: "center", justifyContent: "center" }}
             >
               <Ionicons name="copy-outline" size={16} color={colors.brand} />
             </Pressable>
@@ -75,14 +71,14 @@ export default function InviteScreen() {
 
           <Pressable
             onPress={() => Share.share({ message: "我在回声空间，一个让表达有回响的地方。用我的邀请码 " + invite.code + " 加入：" + invite.link }).catch(() => {})}
-            style={{ height: 44, borderRadius: 13, backgroundColor: colors.brand, alignItems: "center", justifyContent: "center", flexDirection: "row", gap: 7, marginTop: 16 }}
+            style={{ height: 44, borderRadius: 0, backgroundColor: colors.brand, alignItems: "center", justifyContent: "center", flexDirection: "row", gap: 7, marginTop: 16 }}
           >
             <Ionicons name="share-social-outline" size={16} color="#FFFFFF" />
             <Text style={{ color: "#FFFFFF", fontSize: 13, fontWeight: "600" }}>分享给好友</Text>
           </Pressable>
         </View>
 
-        <View style={{ marginTop: 16, padding: 16, borderRadius: 20, backgroundColor: colors.surface, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.line }}>
+        <View style={{ marginTop: 16, padding: 16, borderRadius: 0, backgroundColor: colors.surface, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.line }}>
           <View style={{ flexDirection: "row", alignItems: "center", gap: 6, marginBottom: 10 }}>
             <Ionicons name="reader-outline" size={14} color={colors.brand} />
             <Text style={{ fontSize: 12.5, fontWeight: "700", color: colors.ink }}>邀请说明</Text>
@@ -100,7 +96,7 @@ export default function InviteScreen() {
             <Text style={{ fontSize: 15, fontWeight: "700", color: colors.ink }}>我邀请的人</Text>
             <Text style={{ fontSize: 10, color: colors.faint }}>共 {invite.invited.length} 位</Text>
           </View>
-          <View style={{ borderRadius: 18, backgroundColor: colors.surface, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.line, paddingHorizontal: 14 }}>
+          <View style={{ borderRadius: 0, backgroundColor: colors.surface, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.line, paddingHorizontal: 14 }}>
             {invite.invited.map((item, index) => (
               <View
                 key={item.user.id}

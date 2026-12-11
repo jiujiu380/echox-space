@@ -27,7 +27,7 @@ export default function UploadsScreen() {
           style={{
             flexDirection: "row",
             paddingVertical: 16,
-            borderRadius: 20,
+            borderRadius: 0,
             backgroundColor: colors.surface,
             borderWidth: StyleSheet.hairlineWidth,
             borderColor: colors.line
@@ -72,14 +72,14 @@ export default function UploadsScreen() {
                     flexDirection: "row",
                     alignItems: "center",
                     padding: 11,
-                    borderRadius: 16,
+                    borderRadius: 0,
                     backgroundColor: colors.surface,
                     borderWidth: StyleSheet.hairlineWidth,
                     borderColor: colors.line,
                     opacity: pressed ? 0.9 : 1
                   })}
                 >
-                  <Image source={typeof item.cover === "string" ? { uri: item.cover } : item.cover} style={{ width: 52, height: 52, borderRadius: 12 }} />
+                  <Image source={typeof item.cover === "string" ? { uri: item.cover } : item.cover} style={{ width: 52, height: 52, borderRadius: 0 }} />
                   <View style={{ flex: 1, marginLeft: 11 }}>
                     <Text numberOfLines={1} style={{ fontSize: 13, fontWeight: "600", color: colors.ink }}>{item.title}</Text>
                     <View style={{ flexDirection: "row", alignItems: "center", gap: 8, marginTop: 5 }}>
@@ -87,7 +87,7 @@ export default function UploadsScreen() {
                       <Text style={{ fontSize: 9.5, color: colors.faint }}>· {compact(item.downloads)} 次下载</Text>
                     </View>
                   </View>
-                  <View style={{ paddingHorizontal: 7, paddingVertical: 3, borderRadius: 6, backgroundColor: colors.successSoft }}>
+                  <View style={{ paddingHorizontal: 7, paddingVertical: 3, borderRadius: 0, backgroundColor: colors.successSoft }}>
                     <Text style={{ fontSize: 8.5, color: colors.success, fontWeight: "600" }}>已发布</Text>
                   </View>
                 </Pressable>
@@ -105,13 +105,13 @@ export default function UploadsScreen() {
                     flexDirection: "row",
                     alignItems: "center",
                     padding: 12,
-                    borderRadius: 16,
+                    borderRadius: 0,
                     backgroundColor: colors.surface,
                     borderWidth: StyleSheet.hairlineWidth,
                     borderColor: colors.line
                   }}
                 >
-                  <View style={{ width: 46, height: 46, borderRadius: 13, backgroundColor: item.color, alignItems: "center", justifyContent: "center" }}>
+                  <View style={{ width: 46, height: 46, borderRadius: 0, backgroundColor: item.color, alignItems: "center", justifyContent: "center" }}>
                     <Text style={{ color: "#fff", fontSize: 20, fontWeight: "700" }}>{item.name.slice(0, 1)}</Text>
                   </View>
                   <View style={{ flex: 1, marginLeft: 11 }}>
@@ -131,7 +131,7 @@ export default function UploadsScreen() {
                 onPress={() => router.push({ pathname: "/post/[id]", params: { id: String(item.id) } })}
                 style={{
                   padding: 14,
-                  borderRadius: 16,
+                  borderRadius: 0,
                   backgroundColor: colors.surface,
                   borderWidth: StyleSheet.hairlineWidth,
                   borderColor: colors.line

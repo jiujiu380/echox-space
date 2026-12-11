@@ -2,18 +2,18 @@ import { Ionicons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
 import React from "react";
 import { Linking, Pressable, Text, View } from "react-native";
-import { withAlpha } from "../theme";
 import type { QuickButton } from "../lib/types";
 import { useTheme } from "../lib/theme-context";
 import { useToast } from "../lib/toast";
+import { mono } from "../theme";
 
 const FALLBACK_ICON: keyof typeof Ionicons.glyphMap = "radio";
 
 export function QuickGrid({ items, textSize }: { items: QuickButton[]; textSize: number }) {
-  const { colors, isDark } = useTheme();
+  const { colors } = useTheme();
   const router = useRouter();
   const toast = useToast();
-  const size = Math.min(16, Math.max(10, textSize || 12));
+  const size = Math.min(15, Math.max(10, textSize || 11.5));
   const rows: QuickButton[][] = [];
   for (let i = 0; i < items.length; i += 4) rows.push(items.slice(i, i + 4));
 
@@ -36,12 +36,19 @@ export function QuickGrid({ items, textSize }: { items: QuickButton[]; textSize:
   };
 
   return (
-    <View style={{ gap: 10 }}>
+    <View style={{ borderWidth: 1, borderColor: colors.line, backgroundColor: colors.surface }}>
       {rows.map((row, rowIndex) => (
-        <View key={rowIndex} style={{ flexDirection: "row", gap: 10 }}>
-          {row.map((item) => {
+        <View
+          key={rowIndex}
+          style={{
+            flexDirection: "row",
+            borderTopWidth: rowIndex === 0 ? 0 : 1,
+            borderTopColor: colors.line
+          }}
+        >
+          {row.map((item, index) => {
             const tint = item.tint || colors.brand;
-            const itemSize = Math.min(16, Math.max(10, item.size || size));
+            const number = rowIndex * 4 + index + 1;
             return (
               <Pressable
                 key={item.id}
@@ -49,40 +56,27 @@ export function QuickGrid({ items, textSize }: { items: QuickButton[]; textSize:
                 style={({ pressed }) => ({
                   flex: 1,
                   aspectRatio: 1,
-                  borderRadius: 18,
-                  backgroundColor: colors.surface,
-                  borderWidth: 1,
-                  borderColor: colors.line,
-                  alignItems: "center",
-                  justifyContent: "center",
-                  gap: 8,
-                  opacity: pressed ? 0.75 : 1,
-                  transform: [{ scale: pressed ? 0.98 : 1 }]
+                  borderRightWidth: index === row.length - 1 ? 0 : 1,
+                  borderRightColor: colors.line,
+                  backgroundColor: pressed ? colors.surfaceAlt : colors.surface,
+                  padding: 10,
+                  justifyContent: "space-between"
                 })}
               >
-                <View
-                  style={{
-                    width: 38,
-                    height: 38,
-                    borderRadius: 13,
-                    backgroundColor: withAlpha(tint, isDark ? 0.2 : 0.11),
-                    alignItems: "center",
-                    justifyContent: "center"
-                  }}
-                >
-                  <Ionicons name={(item.icon as keyof typeof Ionicons.glyphMap) || FALLBACK_ICON} size={18} color={tint} />
+                <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}>
+                  <Text style={{ fontSize: 8, letterSpacing: 1, color: colors.faint, fontFamily: mono }}>
+                    {String(number).padStart(2, "0")}
+                  </Text>
+                  <Ionicons name={(item.icon as keyof typeof Ionicons.glyphMap) || FALLBACK_ICON} size={16} color={tint} />
                 </View>
-                <Text
-                  numberOfLines={1}
-                  style={{ fontSize: itemSize, fontWeight: "600", color: colors.ink, maxWidth: "88%" }}
-                >
+                <Text numberOfLines={2} style={{ fontSize: size, fontWeight: "700", color: colors.ink, lineHeight: size * 1.45 }}>
                   {item.label}
                 </Text>
               </Pressable>
             );
           })}
-          {Array.from({ length: 4 - row.length }).map((_, i) => (
-            <View key={"fill-" + i} style={{ flex: 1 }} />
+          {Array.from({ length: 4 - row.length }).map((_, index) => (
+            <View key={"filler-" + index} style={{ flex: 1, borderRightWidth: index === 3 - row.length ? 0 : 1, borderRightColor: colors.line }} />
           ))}
         </View>
       ))}

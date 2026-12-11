@@ -46,14 +46,14 @@ export default function DownloadsScreen() {
                     flexDirection: "row",
                     alignItems: "center",
                     padding: 12,
-                    borderRadius: 16,
+                    borderRadius: 0,
                     backgroundColor: colors.surface,
                     borderWidth: StyleSheet.hairlineWidth,
                     borderColor: colors.line,
                     opacity: pressed ? 0.9 : 1
                   })}
                 >
-                  <View style={{ width: 46, height: 46, borderRadius: 12, overflow: "hidden", backgroundColor: colors.surfaceAlt }}>
+                  <View style={{ width: 46, height: 46, borderRadius: 0, overflow: "hidden", backgroundColor: colors.surfaceAlt }}>
                     {record.cover ? (
                       <Image source={typeof record.cover === "string" ? { uri: record.cover } : record.cover} style={{ width: "100%", height: "100%" }} resizeMode="cover" />
                     ) : (
@@ -67,7 +67,7 @@ export default function DownloadsScreen() {
                       {record.title}
                     </Text>
                     <View style={{ flexDirection: "row", alignItems: "center", gap: 6, marginTop: 5 }}>
-                      <View style={{ paddingHorizontal: 5, paddingVertical: 2, borderRadius: 4, backgroundColor: record.type === "source" ? colors.brandSoft : colors.successSoft }}>
+                      <View style={{ paddingHorizontal: 5, paddingVertical: 2, borderRadius: 0, backgroundColor: record.type === "source" ? colors.brandSoft : colors.successSoft }}>
                         <Text style={{ fontSize: 8, color: record.type === "source" ? colors.brand : colors.success, fontWeight: "600" }}>
                           {record.type === "source" ? "源码" : "应用"}
                         </Text>

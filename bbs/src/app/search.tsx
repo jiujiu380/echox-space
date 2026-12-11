@@ -57,7 +57,7 @@ export default function SearchScreen() {
     <Screen edges={["top", "bottom"]}>
       <View style={{ flexDirection: "row", alignItems: "center", gap: 10, paddingHorizontal: 18, paddingTop: 6, paddingBottom: 12 }}>
         <RoundIconButton icon="chevron-back" onPress={() => router.back()} />
-        <View style={{ flex: 1, flexDirection: "row", alignItems: "center", height: 42, borderRadius: 14, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.line, paddingHorizontal: 12, gap: 8 }}>
+        <View style={{ flex: 1, flexDirection: "row", alignItems: "center", height: 42, borderRadius: 0, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.line, paddingHorizontal: 12, gap: 8 }}>
           <Ionicons name="search-outline" size={16} color={colors.faint} />
           <TextInput
             value={query}
@@ -84,7 +84,7 @@ export default function SearchScreen() {
                 <Pressable
                   key={item}
                   onPress={() => setQuery(item)}
-                  style={{ paddingHorizontal: 12, paddingVertical: 7, borderRadius: 999, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.line }}
+                  style={{ paddingHorizontal: 12, paddingVertical: 7, borderRadius: 0, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.line }}
                 >
                   <Text style={{ fontSize: 10.5, color: colors.sub }}>{item}</Text>
                 </Pressable>
@@ -119,7 +119,7 @@ export default function SearchScreen() {
                   <Pressable
                     key={item.key}
                     onPress={() => setFilter(item.key as Filter)}
-                    style={{ paddingHorizontal: 10, paddingVertical: 5.5, borderRadius: 999, backgroundColor: active ? colors.ink : colors.surface, borderWidth: 1, borderColor: active ? colors.ink : colors.line }}
+                    style={{ paddingHorizontal: 10, paddingVertical: 5.5, borderRadius: 0, backgroundColor: active ? colors.ink : colors.surface, borderWidth: 1, borderColor: active ? colors.ink : colors.line }}
                   >
                     <Text style={{ fontSize: 9.5, color: active ? colors.bg : colors.sub }}>{item.label}</Text>
                   </Pressable>
@@ -148,9 +148,9 @@ export default function SearchScreen() {
                         <Pressable
                           key={source.id}
                           onPress={() => router.push({ pathname: "/source/[id]", params: { id: String(source.id) } })}
-                          style={{ flexDirection: "row", alignItems: "center", padding: 10, borderRadius: 14, backgroundColor: colors.surface, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.line }}
+                          style={{ flexDirection: "row", alignItems: "center", padding: 10, borderRadius: 0, backgroundColor: colors.surface, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.line }}
                         >
-                          <Image source={typeof source.cover === "string" ? { uri: source.cover } : source.cover} style={{ width: 46, height: 46, borderRadius: 11 }} />
+                          <Image source={typeof source.cover === "string" ? { uri: source.cover } : source.cover} style={{ width: 46, height: 46, borderRadius: 0 }} />
                           <View style={{ flex: 1, marginLeft: 10 }}>
                             <Text numberOfLines={1} style={{ fontSize: 12, fontWeight: "600", color: colors.ink }}>{source.title}</Text>
                             <Text style={{ fontSize: 9, color: colors.faint, marginTop: 4 }}>{source.author.name} · {compact(source.downloads)} 次下载</Text>
@@ -170,9 +170,9 @@ export default function SearchScreen() {
                         <Pressable
                           key={app.id}
                           onPress={() => router.push({ pathname: "/app/[id]", params: { id: String(app.id) } })}
-                          style={{ flexDirection: "row", alignItems: "center", padding: 10, borderRadius: 14, backgroundColor: colors.surface, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.line }}
+                          style={{ flexDirection: "row", alignItems: "center", padding: 10, borderRadius: 0, backgroundColor: colors.surface, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.line }}
                         >
-                          <View style={{ width: 46, height: 46, borderRadius: 12, backgroundColor: app.color, alignItems: "center", justifyContent: "center" }}>
+                          <View style={{ width: 46, height: 46, borderRadius: 0, backgroundColor: app.color, alignItems: "center", justifyContent: "center" }}>
                             <Text style={{ color: "#fff", fontSize: 20, fontWeight: "700" }}>{app.name.slice(0, 1)}</Text>
                           </View>
                           <View style={{ flex: 1, marginLeft: 10 }}>

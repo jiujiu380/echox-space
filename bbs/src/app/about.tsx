@@ -52,13 +52,13 @@ export default function AboutScreen() {
                   width: "47.5%",
                   flexGrow: 1,
                   padding: 14,
-                  borderRadius: 18,
+                  borderRadius: 0,
                   backgroundColor: colors.surface,
                   borderWidth: StyleSheet.hairlineWidth,
                   borderColor: colors.line
                 }}
               >
-                <View style={{ width: 30, height: 30, borderRadius: 9, backgroundColor: colors.brandSoft, alignItems: "center", justifyContent: "center" }}>
+                <View style={{ width: 30, height: 30, borderRadius: 0, backgroundColor: colors.brandSoft, alignItems: "center", justifyContent: "center" }}>
                   <Ionicons name={item.icon} size={15} color={colors.brand} />
                 </View>
                 <Text style={{ fontSize: 12.5, fontWeight: "700", color: colors.ink, marginTop: 9 }}>{item.title}</Text>
@@ -69,7 +69,7 @@ export default function AboutScreen() {
         </View>
 
         <View style={{ paddingHorizontal: 18, marginTop: 22 }}>
-          <View style={{ borderRadius: 18, backgroundColor: colors.surface, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.line, paddingHorizontal: 14 }}>
+          <View style={{ borderRadius: 0, backgroundColor: colors.surface, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.line, paddingHorizontal: 14 }}>
             {[
               { label: "用户协议", icon: "document-text-outline" as const },
               { label: "隐私政策", icon: "lock-closed-outline" as const },
@@ -99,7 +99,7 @@ export default function AboutScreen() {
         </View>
 
         <View style={{ alignItems: "center", marginTop: 26 }}>
-          <LinearGradient colors={["#0B1A2E", "#123C72"]} style={{ width: 54, height: 54, borderRadius: 18, alignItems: "center", justifyContent: "center" }}>
+          <LinearGradient colors={["#0B1A2E", "#123C72"]} style={{ width: 54, height: 54, borderRadius: 0, alignItems: "center", justifyContent: "center" }}>
             <Text style={{ fontSize: 20, fontWeight: "700", color: "#fff" }}>回</Text>
           </LinearGradient>
           <Text style={{ fontSize: 10, color: colors.faint, marginTop: 10 }}>由 {user.name} 与每一位回响者共同维护</Text>

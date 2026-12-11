@@ -19,7 +19,7 @@ export function CodeCaptcha({ code }: { code: string }) {
       style={{
         width: 138,
         height: 48,
-        borderRadius: 11,
+        borderRadius: 0,
         backgroundColor: colors.surfaceAlt,
         borderWidth: 1,
         borderColor: colors.line,

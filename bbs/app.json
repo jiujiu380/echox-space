@@ -2,7 +2,7 @@
   "expo": {
     "name": "回声空间",
     "slug": "echox-space",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "scheme": "echox",
@@ -38,6 +38,14 @@
           "image": "./assets/splash-icon.png",
           "imageWidth": 180,
           "resizeMode": "contain"
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "允许回声空间访问相册，用于更换个人头像。",
+          "cameraPermission": false,
+          "microphonePermission": false
         }
       ]
     ],

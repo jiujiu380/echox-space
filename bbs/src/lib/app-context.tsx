@@ -47,6 +47,7 @@ import type {
 
 const SERVER_KEY = "echox.server.v1";
 const TOKEN_KEY = "echox.token.v1";
+const PROFILE_KEY = "echox.profile.v1";
 
 type AppStateShape = {
   ready: boolean;
@@ -87,6 +88,7 @@ type AppValue = AppStateShape & {
   adminVerify: (payload: { key: string; emailCode: string; captchaToken: string; captcha: string }) => Promise<{ role: string }>;
   adminReview: (id: number, type: string, approve: boolean) => Promise<void>;
   recordDownload: (record: { type: "source" | "app"; itemId: number; title: string; cover?: number | string }) => void;
+  updateProfile: (patch: { name?: string; bio?: string; phone?: string; avatar?: string }) => Promise<void>;
   exitAdmin: () => void;
   setHomeConfig: (config: SiteConfig) => void;
 };
@@ -183,13 +185,19 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     let alive = true;
     (async () => {
       try {
-        const pairs = await AsyncStorage.multiGet([SERVER_KEY, TOKEN_KEY]);
+        const pairs = await AsyncStorage.multiGet([SERVER_KEY, TOKEN_KEY, PROFILE_KEY]);
         if (!alive) return;
         const storedServer = (pairs[0][1] ?? "").trim();
         const token = pairs[1][1] ?? "";
+        let storedProfile: User | null = null;
+        try {
+          storedProfile = pairs[2][1] ? (JSON.parse(pairs[2][1]) as User) : null;
+        } catch {
+          storedProfile = null;
+        }
         const server = storedServer || DEFAULT_SERVER;
         configure(server, token);
-        setState((s) => ({ ...s, server, ready: true, signedIn: s.signedIn }));
+        setState((s) => ({ ...s, server, ready: true, signedIn: s.signedIn, user: storedProfile ?? s.user }));
         if (server) {
           lastSync.current = Date.now();
           await load(server);
@@ -456,6 +464,29 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     }
   }, []);
 
+  const updateProfile = useCallback(async (patch: { name?: string; bio?: string; phone?: string; avatar?: string }) => {
+    if (ref.current.online) {
+      const res = await api.updateProfile({
+        nickname: patch.name,
+        bio: patch.bio,
+        phone: patch.phone,
+        avatar: patch.avatar
+      });
+      setState((s) => ({ ...s, user: res.user }));
+      return;
+    }
+    await wait(400);
+    const nextUser = {
+      ...ref.current.user,
+      name: patch.name ?? ref.current.user.name,
+      bio: patch.bio ?? ref.current.user.bio,
+      phone: patch.phone ?? ref.current.user.phone,
+      avatar: patch.avatar ?? ref.current.user.avatar
+    };
+    setState((s) => ({ ...s, user: nextUser }));
+    AsyncStorage.setItem(PROFILE_KEY, JSON.stringify(nextUser)).catch(() => {});
+  }, []);
+
   const recordDownload = useCallback((record: { type: "source" | "app"; itemId: number; title: string; cover?: number | string }) => {
     setState((s) => ({
       ...s,
@@ -490,10 +521,11 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       adminVerify,
       adminReview,
       recordDownload,
+      updateProfile,
       exitAdmin,
       setHomeConfig
     }),
-    [state, refresh, setServer, signIn, signOut, toggleLike, addComment, markRead, checkinNow, redeem, adminVerify, adminReview, recordDownload, exitAdmin, setHomeConfig]
+    [state, refresh, setServer, signIn, signOut, toggleLike, addComment, markRead, checkinNow, redeem, adminVerify, adminReview, recordDownload, updateProfile, exitAdmin, setHomeConfig]
   );
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;

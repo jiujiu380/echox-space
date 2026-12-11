@@ -39,7 +39,7 @@ export default function HelpScreen() {
     <Screen edges={["top", "bottom"]}>
       <PageHeader title="帮助与反馈" subtitle="遇到问题，先在这里找找答案" />
       <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingHorizontal: 18, paddingTop: 6, paddingBottom: 36 }}>
-        <View style={{ borderRadius: 20, backgroundColor: colors.surface, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.line, paddingHorizontal: 16 }}>
+        <View style={{ borderRadius: 0, backgroundColor: colors.surface, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.line, paddingHorizontal: 16 }}>
           {FAQ.map((item, index) => {
             const active = open === index;
             return (
@@ -67,13 +67,13 @@ export default function HelpScreen() {
             flexDirection: "row",
             alignItems: "center",
             padding: 16,
-            borderRadius: 18,
+            borderRadius: 0,
             backgroundColor: colors.brandSoft,
             borderWidth: StyleSheet.hairlineWidth,
             borderColor: colors.brandGhost
           }}
         >
-          <View style={{ width: 40, height: 40, borderRadius: 13, backgroundColor: colors.surface, alignItems: "center", justifyContent: "center" }}>
+          <View style={{ width: 40, height: 40, borderRadius: 0, backgroundColor: colors.surface, alignItems: "center", justifyContent: "center" }}>
             <Ionicons name="headset-outline" size={19} color={colors.brand} />
           </View>
           <View style={{ flex: 1, marginLeft: 11 }}>
@@ -90,13 +90,13 @@ export default function HelpScreen() {
             alignItems: "center",
             marginTop: 10,
             padding: 16,
-            borderRadius: 18,
+            borderRadius: 0,
             backgroundColor: colors.surface,
             borderWidth: StyleSheet.hairlineWidth,
             borderColor: colors.line
           }}
         >
-          <View style={{ width: 40, height: 40, borderRadius: 13, backgroundColor: colors.surfaceAlt, alignItems: "center", justifyContent: "center" }}>
+          <View style={{ width: 40, height: 40, borderRadius: 0, backgroundColor: colors.surfaceAlt, alignItems: "center", justifyContent: "center" }}>
             <Ionicons name="mail-outline" size={18} color={colors.sub} />
           </View>
           <View style={{ flex: 1, marginLeft: 11 }}>
@@ -106,7 +106,7 @@ export default function HelpScreen() {
           <Ionicons name="chevron-forward" size={14} color={colors.faint} />
         </Pressable>
 
-        <View style={{ marginTop: 22, padding: 16, borderRadius: 18, backgroundColor: colors.surfaceAlt }}>
+        <View style={{ marginTop: 22, padding: 16, borderRadius: 0, backgroundColor: colors.surfaceAlt }}>
           <Text style={{ fontSize: 10.5, lineHeight: 18, color: colors.faint }}>
             提交反馈时，请附上账号 UID 与问题截图，能帮助我们更快定位。涉及账号安全的申诉，请直接联系客服。
           </Text>

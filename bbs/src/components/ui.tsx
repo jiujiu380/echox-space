@@ -1,12 +1,10 @@
 import { Ionicons } from "@expo/vector-icons";
-import { LinearGradient } from "expo-linear-gradient";
 import { useRouter } from "expo-router";
-import React, { useMemo, useState } from "react";
+import React, { useState } from "react";
 import {
   ActivityIndicator,
   Image,
   Pressable,
-  ImageStyle,
   StyleProp,
   StyleSheet,
   Text,
@@ -16,45 +14,14 @@ import {
 } from "react-native";
 import type { Edge } from "react-native-safe-area-context";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { mix, radius, shadowStyle, withAlpha } from "../theme";
-import type { User } from "../lib/types";
+import { useApp } from "../lib/app-context";
 import { initial } from "../lib/format";
+import type { User } from "../lib/types";
 import { useTheme } from "../lib/theme-context";
+import { mono } from "../theme";
 
 export function Ambient() {
-  const { colors, isDark } = useTheme();
-  return (
-    <View pointerEvents="none" style={StyleSheet.absoluteFill}>
-      <LinearGradient
-        colors={isDark ? ["rgba(46,139,255,0.16)", "rgba(6,10,17,0)"] : [colors.bgTop, "rgba(243,246,251,0)"]}
-        style={{ position: "absolute", top: 0, left: 0, right: 0, height: 320 }}
-      />
-      <View
-        style={{
-          position: "absolute",
-          top: -90,
-          right: -60,
-          width: 250,
-          height: 250,
-          borderRadius: 125,
-          borderWidth: 1,
-          borderColor: withAlpha(colors.brand, isDark ? 0.18 : 0.12)
-        }}
-      />
-      <View
-        style={{
-          position: "absolute",
-          top: -30,
-          right: 10,
-          width: 150,
-          height: 150,
-          borderRadius: 75,
-          borderWidth: 1,
-          borderColor: withAlpha(colors.brand, isDark ? 0.1 : 0.07)
-        }}
-      />
-    </View>
-  );
+  return null;
 }
 
 export function Screen({
@@ -79,14 +46,142 @@ export function Screen({
   );
 }
 
-export function Logo({ width = 150, style }: { width?: number; style?: StyleProp<ImageStyle> }) {
+export function Logo({ width = 150, style }: { width?: number; style?: StyleProp<import("react-native").ImageStyle> }) {
   const { isDark } = useTheme();
   const src = isDark ? require("../../assets/logo-dark.png") : require("../../assets/logo-light.png");
   return <Image source={src} style={[{ width, height: width * 0.2275 }, style]} resizeMode="contain" />;
 }
 
+export function MicroLabel({ children, tone }: { children: React.ReactNode; tone?: string }) {
+  const { colors } = useTheme();
+  return (
+    <Text
+      style={{
+        fontSize: 9,
+        letterSpacing: 1.8,
+        fontWeight: "600",
+        color: tone ?? colors.faint,
+        fontFamily: mono
+      }}
+    >
+      {children}
+    </Text>
+  );
+}
+
+export function TopBar() {
+  const { colors } = useTheme();
+  const router = useRouter();
+  const { messages, user } = useApp();
+  const unread = messages.reduce((sum, m) => sum + m.unread, 0);
+
+  return (
+    <View
+      style={{
+        height: 56,
+        paddingHorizontal: 12,
+        flexDirection: "row",
+        alignItems: "center",
+        backgroundColor: colors.surface,
+        borderBottomWidth: 1,
+        borderBottomColor: colors.line
+      }}
+    >
+      <PressableLogo onPress={() => router.navigate("/")} />
+      <View style={{ flex: 1 }} />
+      <Pressable
+        onPress={() => router.push("/search")}
+        style={({ pressed }) => ({
+          height: 32,
+          width: 96,
+          borderWidth: 1,
+          borderColor: colors.line,
+          backgroundColor: colors.bg,
+          paddingHorizontal: 8,
+          flexDirection: "row",
+          alignItems: "center",
+          gap: 6,
+          opacity: pressed ? 0.7 : 1
+        })}
+      >
+        <Ionicons name="search" size={13} color={colors.faint} />
+        <Text style={{ fontSize: 10.5, color: colors.faint }}>搜索</Text>
+      </Pressable>
+      <Pressable
+        onPress={() => router.navigate("/messages")}
+        style={({ pressed }) => ({
+          width: 32,
+          height: 32,
+          marginLeft: 6,
+          borderWidth: 1,
+          borderColor: colors.line,
+          backgroundColor: colors.surface,
+          alignItems: "center",
+          justifyContent: "center",
+          opacity: pressed ? 0.7 : 1
+        })}
+      >
+        <Ionicons name="chatbubble-outline" size={16} color={colors.ink} />
+        {unread > 0 ? (
+          <View
+            style={{
+              position: "absolute",
+              top: -5,
+              right: -5,
+              minWidth: 14,
+              height: 14,
+              paddingHorizontal: 3,
+              backgroundColor: colors.danger,
+              borderWidth: 1,
+              borderColor: colors.surface,
+              alignItems: "center",
+              justifyContent: "center"
+            }}
+          >
+            <Text style={{ color: "#fff", fontSize: 8, fontWeight: "700", fontFamily: mono }}>{unread > 9 ? "9+" : unread}</Text>
+          </View>
+        ) : null}
+      </Pressable>
+      <Pressable
+        onPress={() => router.navigate("/profile")}
+        style={({ pressed }) => ({
+          height: 32,
+          marginLeft: 6,
+          paddingHorizontal: 6,
+          borderWidth: 1,
+          borderColor: colors.line,
+          backgroundColor: colors.surface,
+          flexDirection: "row",
+          alignItems: "center",
+          gap: 5,
+          opacity: pressed ? 0.7 : 1
+        })}
+      >
+        <Avatar user={user} size={18} />
+        <Text style={{ fontSize: 10, color: colors.ink, fontWeight: "700" }}>我的</Text>
+      </Pressable>
+    </View>
+  );
+}
+
+function PressableLogo({ onPress }: { onPress: () => void }) {
+  return (
+    <Pressable
+      onPress={onPress}
+      style={({ pressed }) => ({
+        flexDirection: "row",
+        alignItems: "center",
+        gap: 7,
+        opacity: pressed ? 0.7 : 1
+      })}
+    >
+      <Logo width={84} />
+    </Pressable>
+  );
+}
+
 const AVATAR_GRADIENTS: [string, string][] = [
-  ["#2E8BFF", "#0F62D6"],
+  ["#2E8BFF", "#0B5BD3"],
   ["#7C5CFF", "#4B2ED1"],
   ["#12A47A", "#087F5B"],
   ["#E08A2E", "#B8651A"],
@@ -106,46 +201,44 @@ export function Avatar({ user, size = 42, ring = false }: { user: User; size?: n
   const { colors } = useTheme();
   const tail = parseInt(user.uid.slice(-2), 10);
   const pair = AVATAR_GRADIENTS[Number.isNaN(tail) ? hashIndex(user.name + user.uid, AVATAR_GRADIENTS.length) : tail % AVATAR_GRADIENTS.length];
-  const border = user.role === "admin" ? colors.gold : ring ? colors.brand : "transparent";
+  const border = user.role === "admin" ? colors.gold : ring ? colors.brand : colors.line;
   return (
     <View
       style={{
         width: size,
         height: size,
-        borderRadius: size / 2,
         padding: ring || user.role === "admin" ? 2 : 0,
         backgroundColor: border
       }}
     >
-      <View style={{ flex: 1, borderRadius: size / 2, overflow: "hidden" }}>
+      <View style={{ flex: 1, overflow: "hidden", backgroundColor: colors.surfaceAlt }}>
         {user.avatar ? (
           <Image
             source={typeof user.avatar === "string" ? { uri: user.avatar } : user.avatar}
             style={{ width: "100%", height: "100%" }}
           />
         ) : (
-          <LinearGradient colors={pair} style={{ flex: 1, alignItems: "center", justifyContent: "center" }}>
-            <Text style={{ color: "#fff", fontSize: size * 0.38, fontWeight: "700" }}>{initial(user.name)}</Text>
-          </LinearGradient>
+          <View style={{ flex: 1, backgroundColor: pair[0], alignItems: "center", justifyContent: "center" }}>
+            <Text style={{ color: "#fff", fontSize: size * 0.36, fontWeight: "700" }}>{initial(user.name)}</Text>
+          </View>
         )}
       </View>
       {user.role === "admin" ? (
         <View
           style={{
             position: "absolute",
-            right: -2,
-            bottom: -2,
-            width: size * 0.36,
-            height: size * 0.36,
-            borderRadius: size * 0.18,
+            right: -3,
+            bottom: -3,
+            width: size * 0.34,
+            height: size * 0.34,
             backgroundColor: colors.gold,
             alignItems: "center",
             justifyContent: "center",
-            borderWidth: 2,
+            borderWidth: 1,
             borderColor: colors.surface
           }}
         >
-          <Ionicons name="shield-checkmark" size={size * 0.2} color="#FFF" />
+          <Ionicons name="shield-checkmark" size={size * 0.18} color="#FFF" />
         </View>
       ) : null}
     </View>
@@ -153,12 +246,13 @@ export function Avatar({ user, size = 42, ring = false }: { user: User; size?: n
 }
 
 export function LevelBadge({ level, small = false }: { level: number; small?: boolean }) {
-  const { colors, isDark } = useTheme();
+  const { colors } = useTheme();
   const tint = level >= 8 ? colors.gold : level >= 6 ? colors.brand : colors.sub;
-  const bg = level >= 8 ? colors.goldSoft : level >= 6 ? colors.brandSoft : colors.surfaceAlt;
   return (
-    <View style={{ paddingHorizontal: small ? 5 : 6, paddingVertical: 2, borderRadius: 5, backgroundColor: bg }}>
-      <Text style={{ color: tint, fontSize: small ? 9 : 10, fontWeight: "700", letterSpacing: 0.2 }}>Lv.{level}</Text>
+    <View style={{ paddingHorizontal: 5, paddingVertical: 2, borderWidth: 1, borderColor: tint }}>
+      <Text style={{ color: tint, fontSize: small ? 8.5 : 9.5, fontWeight: "700", letterSpacing: 0.3, fontFamily: mono }}>
+        LV.{level}
+      </Text>
     </View>
   );
 }
@@ -166,15 +260,15 @@ export function LevelBadge({ level, small = false }: { level: number; small?: bo
 export function RolePill({ role, title }: { role: User["role"]; title?: string }) {
   const { colors } = useTheme();
   if (role === "user") return null;
-  const map: Record<string, { label: string; color: string; bg: string }> = {
-    admin: { label: title || "管理员", color: colors.gold, bg: colors.goldSoft },
-    reviewer: { label: title || "审核员", color: colors.brand, bg: colors.brandSoft },
-    vip: { label: title || "VIP", color: colors.gold, bg: colors.goldSoft }
+  const map: Record<string, { label: string; color: string }> = {
+    admin: { label: title || "管理员", color: colors.gold },
+    reviewer: { label: title || "审核员", color: colors.brand },
+    vip: { label: title || "VIP", color: colors.gold }
   };
   const item = map[role] ?? map.vip;
   return (
-    <View style={{ paddingHorizontal: 6, paddingVertical: 2, borderRadius: 5, backgroundColor: item.bg }}>
-      <Text style={{ color: item.color, fontSize: 9.5, fontWeight: "700" }}>{item.label}</Text>
+    <View style={{ paddingHorizontal: 5, paddingVertical: 2, borderWidth: 1, borderColor: item.color }}>
+      <Text style={{ color: item.color, fontSize: 9, fontWeight: "700" }}>{item.label}</Text>
     </View>
   );
 }
@@ -203,23 +297,13 @@ export function Btn({
   full?: boolean;
   style?: StyleProp<ViewStyle>;
 }) {
-  const { colors, isDark } = useTheme();
-  const height = size === "sm" ? 34 : size === "lg" ? 52 : 44;
-  const padding = size === "sm" ? 14 : size === "lg" ? 24 : 20;
-  const fontSize = size === "sm" ? 12.5 : size === "lg" ? 15.5 : 14;
-  const textColor =
-    variant === "primary" || variant === "dark" || variant === "gold"
-      ? "#FFFFFF"
-      : variant === "outline"
-        ? colors.ink
-        : colors.brand;
-  const content = (
-    <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 7 }}>
-      {loading ? <ActivityIndicator size="small" color={textColor} /> : null}
-      {!loading && icon ? <Ionicons name={icon} size={size === "sm" ? 14 : 17} color={textColor} /> : null}
-      <Text style={{ color: textColor, fontSize, fontWeight: "600", letterSpacing: 0.2 }}>{title}</Text>
-    </View>
-  );
+  const { colors } = useTheme();
+  const height = size === "sm" ? 32 : size === "lg" ? 50 : 42;
+  const padding = size === "sm" ? 12 : size === "lg" ? 22 : 18;
+  const fontSize = size === "sm" ? 11.5 : size === "lg" ? 14.5 : 13;
+  const textColor = variant === "primary" || variant === "dark" || variant === "gold" ? "#FFFFFF" : colors.ink;
+  const solid =
+    variant === "primary" ? colors.brand : variant === "dark" ? colors.navy : variant === "gold" ? colors.gold : "transparent";
   return (
     <Pressable
       disabled={disabled || loading}
@@ -228,35 +312,27 @@ export function Btn({
         {
           height,
           paddingHorizontal: padding,
-          borderRadius: radius.pill,
+          borderWidth: 1,
+          borderColor:
+            variant === "primary" || variant === "dark" || variant === "gold"
+              ? solid
+              : variant === "outline"
+                ? colors.lineStrong
+                : colors.line,
+          backgroundColor: solid === "transparent" ? (variant === "soft" ? colors.brandSoft : colors.surface) : solid,
           alignItems: "center",
           justifyContent: "center",
-          opacity: disabled ? 0.45 : pressed ? 0.86 : 1,
-          alignSelf: full ? "stretch" : "flex-start",
-          overflow: "hidden"
+          opacity: disabled ? 0.4 : pressed ? 0.82 : 1,
+          alignSelf: full ? "stretch" : "flex-start"
         },
-        variant === "soft" && { backgroundColor: colors.brandSoft },
-        variant === "ghost" && { backgroundColor: "transparent" },
-        variant === "outline" && { borderWidth: 1, borderColor: colors.lineStrong, backgroundColor: colors.surface },
-        variant === "primary" && { backgroundColor: colors.brand },
         style
       ]}
     >
-      {variant === "primary" ? (
-        <LinearGradient
-          colors={isDark ? [colors.brand, "#2E6FD6"] : ["#3D97FF", "#0F62D6"]}
-          start={{ x: 0, y: 0 }}
-          end={{ x: 1, y: 1 }}
-          style={StyleSheet.absoluteFill}
-        />
-      ) : null}
-      {variant === "dark" ? (
-        <LinearGradient colors={["#0B1A2E", "#164C8F"]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={StyleSheet.absoluteFill} />
-      ) : null}
-      {variant === "gold" ? (
-        <LinearGradient colors={["#D9A85A", "#B07A2A"]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={StyleSheet.absoluteFill} />
-      ) : null}
-      {content}
+      <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 7 }}>
+        {loading ? <ActivityIndicator size="small" color={textColor} /> : null}
+        {!loading && icon ? <Ionicons name={icon} size={size === "sm" ? 13 : 16} color={textColor} /> : null}
+        <Text style={{ color: textColor, fontSize, fontWeight: "700", letterSpacing: 0.2 }}>{title}</Text>
+      </View>
     </Pressable>
   );
 }
@@ -264,7 +340,7 @@ export function Btn({
 export function RoundIconButton({
   icon,
   onPress,
-  size = 38,
+  size = 36,
   color
 }: {
   icon: keyof typeof Ionicons.glyphMap;
@@ -280,16 +356,15 @@ export function RoundIconButton({
       style={({ pressed }) => ({
         width: size,
         height: size,
-        borderRadius: size / 2,
         alignItems: "center",
         justifyContent: "center",
         backgroundColor: colors.surface,
-        borderWidth: StyleSheet.hairlineWidth,
+        borderWidth: 1,
         borderColor: colors.line,
-        opacity: pressed ? 0.7 : 1
+        opacity: pressed ? 0.65 : 1
       })}
     >
-      <Ionicons name={icon} size={size * 0.5} color={color ?? colors.ink} />
+      <Ionicons name={icon} size={size * 0.46} color={color ?? colors.ink} />
     </Pressable>
   );
 }
@@ -314,15 +389,17 @@ export function PageHeader({
       style={{
         flexDirection: "row",
         alignItems: "center",
-        paddingHorizontal: 18,
-        paddingTop: 6,
+        paddingHorizontal: 16,
+        paddingTop: 8,
         paddingBottom: 10,
-        minHeight: 54,
-        backgroundColor: transparent ? "transparent" : colors.bg
+        minHeight: 58,
+        backgroundColor: transparent ? "transparent" : colors.surface,
+        borderBottomWidth: transparent ? 0 : 1,
+        borderBottomColor: colors.line
       }}
     >
       <RoundIconButton
-        icon="chevron-back"
+        icon="arrow-back"
         onPress={() => {
           if (onBack) return onBack();
           if (router.canGoBack()) router.back();
@@ -330,11 +407,11 @@ export function PageHeader({
         }}
       />
       <View style={{ marginLeft: 12, flex: 1 }}>
-        <Text style={{ fontSize: 18, fontWeight: "700", color: colors.ink, letterSpacing: -0.2 }} numberOfLines={1}>
+        <Text style={{ fontSize: 17, fontWeight: "700", color: colors.ink, letterSpacing: -0.2 }} numberOfLines={1}>
           {title}
         </Text>
         {subtitle ? (
-          <Text style={{ fontSize: 11, color: colors.faint, marginTop: 2 }} numberOfLines={1}>
+          <Text style={{ fontSize: 9.5, color: colors.faint, marginTop: 3 }} numberOfLines={1}>
             {subtitle}
           </Text>
         ) : null}
@@ -346,12 +423,14 @@ export function PageHeader({
 
 export function SectionTitle({
   title,
+  label,
   caption,
   action,
   onAction,
   style
 }: {
   title: string;
+  label?: string;
   caption?: string;
   action?: string;
   onAction?: () => void;
@@ -359,22 +438,30 @@ export function SectionTitle({
 }) {
   const { colors } = useTheme();
   return (
-    <View style={[{ flexDirection: "row", alignItems: "flex-end" }, style]}>
-      <View style={{ flex: 1 }}>
-        <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
-          <View style={{ width: 3, height: 14, borderRadius: 2, backgroundColor: colors.brand }} />
-          <Text style={{ fontSize: 16.5, fontWeight: "700", color: colors.ink, letterSpacing: -0.2 }}>{title}</Text>
+    <View
+      style={[
+        {
+          paddingTop: 20,
+          paddingBottom: 12,
+          borderBottomWidth: 1,
+          borderBottomColor: colors.line
+        },
+        style
+      ]}
+    >
+      <View style={{ flexDirection: "row", alignItems: "flex-end" }}>
+        <View style={{ flex: 1 }}>
+          {label ? <MicroLabel>{label}</MicroLabel> : null}
+          <Text style={{ fontSize: 21, fontWeight: "700", color: colors.ink, letterSpacing: -0.4, marginTop: label ? 4 : 0 }}>{title}</Text>
+          {caption ? <Text style={{ fontSize: 10.5, color: colors.faint, marginTop: 4 }}>{caption}</Text> : null}
         </View>
-        {caption ? (
-          <Text style={{ fontSize: 11.5, color: colors.faint, marginTop: 4, marginLeft: 11 }}>{caption}</Text>
+        {action ? (
+          <Pressable onPress={onAction} hitSlop={8} style={{ flexDirection: "row", alignItems: "center", gap: 3, paddingBottom: 2 }}>
+            <Text style={{ fontSize: 10.5, color: colors.sub, fontWeight: "600" }}>{action}</Text>
+            <Ionicons name="arrow-forward" size={12} color={colors.sub} />
+          </Pressable>
         ) : null}
       </View>
-      {action ? (
-        <Pressable onPress={onAction} hitSlop={8} style={{ flexDirection: "row", alignItems: "center", gap: 2 }}>
-          <Text style={{ fontSize: 11.5, color: colors.sub }}>{action}</Text>
-          <Ionicons name="chevron-forward" size={13} color={colors.faint} />
-        </Pressable>
-      ) : null}
     </View>
   );
 }
@@ -396,22 +483,23 @@ export function Field({
   const [focus, setFocus] = useState(false);
   return (
     <View style={containerStyle}>
-      {label ? <Text style={{ fontSize: 11.5, color: colors.sub, marginBottom: 7, marginLeft: 2 }}>{label}</Text> : null}
+      {label ? (
+        <Text style={{ fontSize: 9, color: colors.sub, marginBottom: 7, letterSpacing: 1.2, fontWeight: "600" }}>{label}</Text>
+      ) : null}
       <View
         style={{
           flexDirection: "row",
           alignItems: multiline ? "flex-start" : "center",
           gap: 9,
-          minHeight: multiline ? 96 : 48,
-          paddingHorizontal: 14,
+          minHeight: multiline ? 104 : 46,
+          paddingHorizontal: 12,
           paddingVertical: multiline ? 12 : 0,
-          borderRadius: radius.md,
           backgroundColor: colors.surface,
           borderWidth: 1,
           borderColor: focus ? colors.brand : colors.line
         }}
       >
-        {icon ? <Ionicons name={icon} size={17} color={focus ? colors.brand : colors.faint} style={{ marginTop: multiline ? 2 : 0 }} /> : null}
+        {icon ? <Ionicons name={icon} size={15} color={focus ? colors.brand : colors.faint} style={{ marginTop: multiline ? 2 : 0 }} /> : null}
         <TextInput
           {...props}
           multiline={multiline}
@@ -427,11 +515,11 @@ export function Field({
           style={[
             {
               flex: 1,
-              fontSize: 14,
+              fontSize: 13,
               color: colors.ink,
               paddingVertical: 0,
               textAlignVertical: multiline ? "top" : "center",
-              minHeight: multiline ? 72 : undefined
+              minHeight: multiline ? 78 : undefined
             },
             props.style
           ]}
@@ -453,17 +541,8 @@ export function Segmented({
 }) {
   const { colors } = useTheme();
   return (
-    <View
-      style={{
-        flexDirection: "row",
-        backgroundColor: colors.surfaceAlt,
-        borderRadius: 14,
-        padding: 4,
-        borderWidth: StyleSheet.hairlineWidth,
-        borderColor: colors.line
-      }}
-    >
-      {options.map((opt) => {
+    <View style={{ flexDirection: "row", borderWidth: 1, borderColor: colors.line, backgroundColor: colors.surface }}>
+      {options.map((opt, index) => {
         const active = opt.key === value;
         return (
           <Pressable
@@ -471,16 +550,16 @@ export function Segmented({
             onPress={() => onChange(opt.key)}
             style={({ pressed }) => ({
               flex: 1,
-              height: 38,
-              borderRadius: 11,
+              height: 40,
               alignItems: "center",
               justifyContent: "center",
-              backgroundColor: active ? colors.surface : "transparent",
-              opacity: pressed ? 0.8 : 1,
-              ...(active ? shadowStyle("light", 1) : {})
+              backgroundColor: active ? colors.ink : colors.surface,
+              borderLeftWidth: index === 0 ? 0 : 1,
+              borderLeftColor: colors.line,
+              opacity: pressed ? 0.85 : 1
             })}
           >
-            <Text style={{ fontSize: 13, fontWeight: active ? "700" : "500", color: active ? colors.ink : colors.sub }}>
+            <Text style={{ fontSize: 11.5, fontWeight: "700", color: active ? colors.bg : colors.sub, letterSpacing: 0.2 }}>
               {opt.label}
             </Text>
           </Pressable>
@@ -509,16 +588,15 @@ export function Chip({
         flexDirection: "row",
         alignItems: "center",
         gap: 4,
-        paddingHorizontal: 11,
+        paddingHorizontal: 10,
         paddingVertical: 6,
-        borderRadius: 999,
         backgroundColor: active ? colors.ink : colors.surface,
         borderWidth: 1,
         borderColor: active ? colors.ink : colors.line
       }}
     >
-      {icon ? <Ionicons name={icon} size={12} color={active ? colors.bg : colors.sub} /> : null}
-      <Text style={{ fontSize: 11, color: active ? colors.bg : colors.sub, fontWeight: active ? "600" : "500" }}>{label}</Text>
+      {icon ? <Ionicons name={icon} size={11} color={active ? colors.bg : colors.sub} /> : null}
+      <Text style={{ fontSize: 10, color: active ? colors.bg : colors.sub, fontWeight: active ? "700" : "500" }}>{label}</Text>
     </Pressable>
   );
 }
@@ -538,7 +616,7 @@ export function Metric({
   return (
     <View style={{ flexDirection: "row", alignItems: "center", gap: 3 }}>
       <Ionicons name={icon} size={size} color={color ?? colors.faint} />
-      <Text style={{ fontSize: 10.5, color: color ?? colors.faint, fontVariant: ["tabular-nums"] }}>{text}</Text>
+      <Text style={{ fontSize: 10, color: color ?? colors.faint, fontVariant: ["tabular-nums"], fontFamily: mono }}>{text}</Text>
     </View>
   );
 }
@@ -556,23 +634,24 @@ export function EmptyState({
 }) {
   const { colors } = useTheme();
   return (
-    <View style={{ alignItems: "center", paddingVertical: 56, paddingHorizontal: 32 }}>
+    <View style={{ alignItems: "center", paddingVertical: 52, paddingHorizontal: 28 }}>
       <View
         style={{
-          width: 62,
-          height: 62,
-          borderRadius: 31,
-          backgroundColor: colors.brandSoft,
+          width: 54,
+          height: 54,
+          borderWidth: 1,
+          borderColor: colors.line,
+          backgroundColor: colors.surface,
           alignItems: "center",
           justifyContent: "center",
           marginBottom: 14
         }}
       >
-        <Ionicons name={icon} size={27} color={colors.brand} />
+        <Ionicons name={icon} size={23} color={colors.brand} />
       </View>
-      <Text style={{ fontSize: 14.5, fontWeight: "600", color: colors.ink }}>{title}</Text>
+      <Text style={{ fontSize: 13.5, fontWeight: "700", color: colors.ink }}>{title}</Text>
       {desc ? (
-        <Text style={{ fontSize: 12, color: colors.faint, marginTop: 6, textAlign: "center", lineHeight: 19 }}>{desc}</Text>
+        <Text style={{ fontSize: 11, color: colors.faint, marginTop: 6, textAlign: "center", lineHeight: 18 }}>{desc}</Text>
       ) : null}
       {action ? <View style={{ marginTop: 18 }}>{action}</View> : null}
     </View>
@@ -608,7 +687,7 @@ export function ListRow({
         alignItems: "center",
         paddingVertical: 13,
         paddingHorizontal: 14,
-        opacity: pressed ? 0.7 : 1,
+        opacity: pressed ? 0.65 : 1,
         borderBottomWidth: last ? 0 : StyleSheet.hairlineWidth,
         borderBottomColor: colors.line
       })}
@@ -616,24 +695,25 @@ export function ListRow({
       {icon ? (
         <View
           style={{
-            width: 32,
-            height: 32,
-            borderRadius: 10,
-            backgroundColor: withAlpha(tint ?? colors.brand, 0.12),
+            width: 30,
+            height: 30,
+            borderWidth: 1,
+            borderColor: colors.line,
+            backgroundColor: colors.surfaceAlt,
             alignItems: "center",
             justifyContent: "center",
             marginRight: 11
           }}
         >
-          <Ionicons name={icon} size={16} color={tint ?? colors.brand} />
+          <Ionicons name={icon} size={15} color={tint ?? colors.brand} />
         </View>
       ) : null}
       <View style={{ flex: 1 }}>
-        <Text style={{ fontSize: 13.5, color: colors.ink, fontWeight: "500" }}>{title}</Text>
-        {hint ? <Text style={{ fontSize: 10.5, color: colors.faint, marginTop: 2 }}>{hint}</Text> : null}
+        <Text style={{ fontSize: 12.5, color: colors.ink, fontWeight: "600" }}>{title}</Text>
+        {hint ? <Text style={{ fontSize: 9.5, color: colors.faint, marginTop: 3 }}>{hint}</Text> : null}
       </View>
-      {value ? <Text style={{ fontSize: 11.5, color: colors.faint, marginRight: 6 }}>{value}</Text> : null}
-      {right ?? (onPress ? <Ionicons name="chevron-forward" size={15} color={colors.faint} /> : null)}
+      {value ? <Text style={{ fontSize: 10.5, color: colors.faint, marginRight: 6 }}>{value}</Text> : null}
+      {right ?? (onPress ? <Ionicons name="chevron-forward" size={14} color={colors.faint} /> : null)}
     </Pressable>
   );
 }
@@ -647,17 +727,15 @@ export function Card({
   style?: StyleProp<ViewStyle>;
   padded?: boolean;
 }) {
-  const { colors, scheme } = useTheme();
+  const { colors } = useTheme();
   return (
     <View
       style={[
         {
           backgroundColor: colors.surface,
-          borderRadius: radius.lg,
-          borderWidth: StyleSheet.hairlineWidth,
+          borderWidth: 1,
           borderColor: colors.line,
-          padding: padded ? 16 : 0,
-          ...shadowStyle(scheme, 1)
+          padding: padded ? 16 : 0
         },
         style
       ]}
@@ -672,7 +750,7 @@ export function Spinner({ label }: { label?: string }) {
   return (
     <View style={{ paddingVertical: 40, alignItems: "center", gap: 10 }}>
       <ActivityIndicator color={colors.brand} />
-      {label ? <Text style={{ fontSize: 11.5, color: colors.faint }}>{label}</Text> : null}
+      {label ? <Text style={{ fontSize: 10.5, color: colors.faint }}>{label}</Text> : null}
     </View>
   );
 }

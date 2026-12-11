@@ -27,7 +27,7 @@ export default function HistoryScreen() {
         title="浏览记录"
         subtitle="最近看过的帖子、源码与应用"
         right={
-          <Pressable onPress={() => toast.show("浏览记录已清空", "trash-outline")} style={{ height: 30, paddingHorizontal: 10, borderRadius: 15, backgroundColor: colors.surface, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.line, alignItems: "center", justifyContent: "center" }}>
+          <Pressable onPress={() => toast.show("浏览记录已清空", "trash-outline")} style={{ height: 30, paddingHorizontal: 10, borderRadius: 0, backgroundColor: colors.surface, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.line, alignItems: "center", justifyContent: "center" }}>
             <Text style={{ fontSize: 10, color: colors.sub }}>清空</Text>
           </Pressable>
         }
@@ -51,14 +51,14 @@ export default function HistoryScreen() {
                   flexDirection: "row",
                   alignItems: "center",
                   padding: 10,
-                  borderRadius: 14,
+                  borderRadius: 0,
                   backgroundColor: colors.surface,
                   borderWidth: StyleSheet.hairlineWidth,
                   borderColor: colors.line,
                   opacity: pressed ? 0.9 : 1
                 })}
               >
-                <View style={{ width: 48, height: 48, borderRadius: 11, overflow: "hidden", backgroundColor: colors.surfaceAlt }}>
+                <View style={{ width: 48, height: 48, borderRadius: 0, overflow: "hidden", backgroundColor: colors.surfaceAlt }}>
                   {item.cover ? (
                     <Image source={typeof item.cover === "string" ? { uri: item.cover } : item.cover} style={{ width: "100%", height: "100%" }} resizeMode="cover" />
                   ) : (

@@ -86,7 +86,7 @@ export default function AppDetailScreen() {
             style={{
               width: 38,
               height: 38,
-              borderRadius: 19,
+              borderRadius: 0,
               alignItems: "center",
               justifyContent: "center",
               backgroundColor: colors.surface,
@@ -100,7 +100,7 @@ export default function AppDetailScreen() {
       />
       <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: 108 }}>
         <View style={{ paddingHorizontal: 18, alignItems: "center", paddingTop: 10 }}>
-          <View style={{ width: 106, height: 106, borderRadius: 27, overflow: "hidden", shadowColor: app.color, shadowOpacity: 0.3, shadowRadius: 22, shadowOffset: { width: 0, height: 12 }, elevation: 10 }}>
+          <View style={{ width: 106, height: 106, borderRadius: 0, overflow: "hidden", shadowColor: app.color, shadowOpacity: 0.3, shadowRadius: 22, shadowOffset: { width: 0, height: 12 }, elevation: 10 }}>
             {app.icon ? (
               <Image source={typeof app.icon === "string" ? { uri: app.icon } : app.icon} style={{ width: "100%", height: "100%" }} />
             ) : (
@@ -118,7 +118,7 @@ export default function AppDetailScreen() {
             <Text style={{ fontSize: 10.5, color: colors.faint }}>{app.version}</Text>
           </View>
 
-          <View style={{ flexDirection: "row", width: "100%", marginTop: 22, paddingVertical: 14, borderRadius: 18, backgroundColor: colors.surface, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.line }}>
+          <View style={{ flexDirection: "row", width: "100%", marginTop: 22, paddingVertical: 14, borderRadius: 0, backgroundColor: colors.surface, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.line }}>
             {[
               { label: "评分", value: app.rating.toFixed(1), icon: "star" as const },
               { label: "下载", value: compact(app.downloads), icon: "download-outline" as const },
@@ -140,7 +140,7 @@ export default function AppDetailScreen() {
           <Text style={{ fontSize: 14.5, fontWeight: "700", color: colors.ink }}>应用截图</Text>
           <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 10, paddingTop: 12 }}>
             {app.screenshots.map((img, index) => (
-              <View key={index} style={{ width: 158, height: 280, borderRadius: 20, overflow: "hidden", backgroundColor: colors.surfaceAlt, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.line }}>
+              <View key={index} style={{ width: 158, height: 280, borderRadius: 0, overflow: "hidden", backgroundColor: colors.surfaceAlt, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.line }}>
                 <Image source={typeof img === "string" ? { uri: img } : img} style={{ width: "100%", height: "100%" }} resizeMode="cover" />
               </View>
             ))}
@@ -149,7 +149,7 @@ export default function AppDetailScreen() {
           <Text style={{ fontSize: 14.5, fontWeight: "700", color: colors.ink, marginTop: 24 }}>应用介绍</Text>
           <Text style={{ fontSize: 13.5, lineHeight: 23, color: colors.sub, marginTop: 9 }}>{app.description}</Text>
 
-          <View style={{ marginTop: 20, borderRadius: 16, backgroundColor: colors.surface, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.line, paddingHorizontal: 14 }}>
+          <View style={{ marginTop: 20, borderRadius: 0, backgroundColor: colors.surface, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.line, paddingHorizontal: 14 }}>
             {[
               { label: "开发者", value: "回声空间应用市场" },
               { label: "兼容性", value: "Android 8.0 及以上" },

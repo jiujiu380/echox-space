@@ -469,7 +469,7 @@ function api_bootstrap(): array
         'apps' => $apps,
         'messages' => message_groups($user),
         'notifications' => $notifications,
-        'user' => $user ? public_user($user) : null,
+        'user' => $user ? public_me($user) : null,
         'vip' => $user ? vip_payload($user) : vip_payload(['vip_until' => null, 'role' => 'user']),
         'wallet' => $wallet,
         'checkin' => $checkin,
@@ -565,7 +565,7 @@ try {
             $stmt = db()->prepare('INSERT INTO user_tokens (user_id, token, expires_at) VALUES (?, ?, DATE_ADD(NOW(), INTERVAL 30 DAY))');
             $stmt->execute([(int) $user['id'], $token]);
             db()->prepare('UPDATE users SET last_login = NOW() WHERE id = ?')->execute([(int) $user['id']]);
-            json_out(['token' => $token, 'user' => public_user($user)]);
+            json_out(['token' => $token, 'user' => public_me($user)]);
         }
 
         case 'register': {
@@ -613,7 +613,7 @@ try {
             $user = $stmt->fetch();
             $token = bin2hex(random_bytes(32));
             db()->prepare('INSERT INTO user_tokens (user_id, token, expires_at) VALUES (?, ?, DATE_ADD(NOW(), INTERVAL 30 DAY))')->execute([$newId, $token]);
-            json_out(['token' => $token, 'user' => public_user($user)]);
+            json_out(['token' => $token, 'user' => public_me($user)]);
         }
 
         case 'sendCode': {
@@ -897,12 +897,35 @@ try {
             $user = require_user();
             $nickname = trim((string) input('nickname', $user['nickname']));
             $bio = trim((string) input('bio', $user['bio']));
+            $phone = trim((string) input('phone', $user['phone'] ?? ''));
             if (mb_strlen($nickname) < 2 || mb_strlen($nickname) > 16) json_out(null, 400, '昵称需要 2-16 个字符');
-            $avatar = (string) input('avatar', $user['avatar']);
-            db()->prepare('UPDATE users SET nickname = ?, bio = ?, avatar = ? WHERE id = ?')->execute([$nickname, mb_substr($bio, 0, 200), $avatar, (int) $user['id']]);
+            if ($phone !== '' && !preg_match('/^[0-9+\-\s]{6,20}$/', $phone)) json_out(null, 400, '手机号格式不正确');
+            $avatar = trim((string) input('avatar', $user['avatar']));
+            if (str_starts_with($avatar, 'data:') && !preg_match('#^data:image/(jpeg|png|webp);base64,#i', $avatar, $match)) {
+                json_out(null, 400, '头像格式不支持，请选择 JPG、PNG 或 WebP 图片');
+            }
+            if (preg_match('#^data:image/(jpeg|png|webp);base64,#i', $avatar, $match)) {
+                $binary = base64_decode(substr($avatar, strpos($avatar, ',') + 1), true);
+                if ($binary === false || strlen($binary) < 100) json_out(null, 400, '头像数据不完整');
+                if (strlen($binary) > 2 * 1024 * 1024) json_out(null, 400, '头像不能超过 2MB');
+                $ext = strtolower($match[1]) === 'jpeg' ? 'jpg' : strtolower($match[1]);
+                $relativeDir = 'uploads/avatars/' . date('Ym');
+                $dir = GLY_ROOT . '/' . $relativeDir;
+                if (!is_dir($dir) && !mkdir($dir, 0775, true) && !is_dir($dir)) {
+                    json_out(null, 500, '头像目录不可写');
+                }
+                $name = 'u' . (int) $user['id'] . '-' . bin2hex(random_bytes(5)) . '.' . $ext;
+                if (file_put_contents($dir . '/' . $name, $binary) === false) {
+                    json_out(null, 500, '头像保存失败');
+                }
+                $avatar = $relativeDir . '/' . $name;
+            } elseif ($avatar !== '' && mb_strlen($avatar) > 240) {
+                json_out(null, 400, '头像地址过长');
+            }
+            db()->prepare('UPDATE users SET nickname = ?, bio = ?, phone = ?, avatar = ? WHERE id = ?')->execute([$nickname, mb_substr($bio, 0, 200), $phone, $avatar, (int) $user['id']]);
             $stmt = db()->prepare('SELECT * FROM users WHERE id = ?');
             $stmt->execute([(int) $user['id']]);
-            json_out(['user' => public_user($stmt->fetch())]);
+            json_out(['user' => public_me($stmt->fetch())]);
         }
 
         case 'vipOrder': {

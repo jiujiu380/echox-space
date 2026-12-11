@@ -87,15 +87,15 @@ export default function AdminPanelScreen() {
               exitAdmin();
               router.back();
             }}
-            style={{ width: 38, height: 38, borderRadius: 19, alignItems: "center", justifyContent: "center", backgroundColor: colors.surface, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.line }}
+            style={{ width: 38, height: 38, borderRadius: 0, alignItems: "center", justifyContent: "center", backgroundColor: colors.surface, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.line }}
           >
             <Ionicons name="log-out-outline" size={17} color={colors.ink} />
           </Pressable>
         }
       />
       <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingHorizontal: 18, paddingBottom: 36 }}>
-        <View style={{ flexDirection: "row", alignItems: "center", gap: 12, padding: 16, borderRadius: 20, backgroundColor: colors.surface, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.line }}>
-          <View style={{ width: 44, height: 44, borderRadius: 14, backgroundColor: colors.goldSoft, alignItems: "center", justifyContent: "center" }}>
+        <View style={{ flexDirection: "row", alignItems: "center", gap: 12, padding: 16, borderRadius: 0, backgroundColor: colors.surface, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.line }}>
+          <View style={{ width: 44, height: 44, borderRadius: 0, backgroundColor: colors.goldSoft, alignItems: "center", justifyContent: "center" }}>
             <Ionicons name="shield-checkmark" size={21} color={colors.gold} />
           </View>
           <View style={{ flex: 1 }}>
@@ -123,8 +123,8 @@ export default function AdminPanelScreen() {
                   ]
                 : [{ label: "待审核", value: adminStats.pending, icon: "time-outline" as const, tint: "#E08A2E" }]
               ).map((item) => (
-                <View key={item.label} style={{ width: "47%", flexGrow: 1, padding: 14, borderRadius: 18, backgroundColor: colors.surface, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.line }}>
-                  <View style={{ width: 30, height: 30, borderRadius: 9, backgroundColor: withAlpha(item.tint, 0.12), alignItems: "center", justifyContent: "center" }}>
+                <View key={item.label} style={{ width: "47%", flexGrow: 1, padding: 14, borderRadius: 0, backgroundColor: colors.surface, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.line }}>
+                  <View style={{ width: 30, height: 30, borderRadius: 0, backgroundColor: withAlpha(item.tint, 0.12), alignItems: "center", justifyContent: "center" }}>
                     <Ionicons name={item.icon} size={15} color={item.tint} />
                   </View>
                   <Text style={{ fontSize: 23, fontWeight: "700", color: colors.ink, marginTop: 10 }}>{item.value}</Text>
@@ -133,7 +133,7 @@ export default function AdminPanelScreen() {
               ))}
             </View>
 
-            <View style={{ marginTop: 16, padding: 16, borderRadius: 20, backgroundColor: colors.surface, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.line }}>
+            <View style={{ marginTop: 16, padding: 16, borderRadius: 0, backgroundColor: colors.surface, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.line }}>
               <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}>
                 <Text style={{ fontSize: 13.5, fontWeight: "700", color: colors.ink }}>待审核队列</Text>
                 <Pressable onPress={() => setTab("audit")} style={{ flexDirection: "row", alignItems: "center", gap: 2 }}>
@@ -157,7 +157,7 @@ export default function AdminPanelScreen() {
                       borderTopColor: colors.line
                     }}
                   >
-                    <View style={{ width: 30, height: 30, borderRadius: 9, backgroundColor: withAlpha(meta.tint, 0.12), alignItems: "center", justifyContent: "center" }}>
+                    <View style={{ width: 30, height: 30, borderRadius: 0, backgroundColor: withAlpha(meta.tint, 0.12), alignItems: "center", justifyContent: "center" }}>
                       <Ionicons name={meta.icon} size={14} color={meta.tint} />
                     </View>
                     <View style={{ flex: 1 }}>
@@ -173,9 +173,9 @@ export default function AdminPanelScreen() {
 
             <Pressable
               onPress={openWeb}
-              style={{ marginTop: 14, padding: 16, borderRadius: 20, backgroundColor: colors.surface, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.line, flexDirection: "row", alignItems: "center", gap: 12 }}
+              style={{ marginTop: 14, padding: 16, borderRadius: 0, backgroundColor: colors.surface, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.line, flexDirection: "row", alignItems: "center", gap: 12 }}
             >
-              <View style={{ width: 40, height: 40, borderRadius: 12, backgroundColor: colors.brandSoft, alignItems: "center", justifyContent: "center" }}>
+              <View style={{ width: 40, height: 40, borderRadius: 0, backgroundColor: colors.brandSoft, alignItems: "center", justifyContent: "center" }}>
                 <Ionicons name="desktop-outline" size={19} color={colors.brand} />
               </View>
               <View style={{ flex: 1 }}>
@@ -204,7 +204,7 @@ export default function AdminPanelScreen() {
                     style={{
                       paddingHorizontal: 12,
                       paddingVertical: 6,
-                      borderRadius: 999,
+                      borderRadius: 0,
                       backgroundColor: active ? colors.ink : colors.surface,
                       borderWidth: 1,
                       borderColor: active ? colors.ink : colors.line
@@ -222,9 +222,9 @@ export default function AdminPanelScreen() {
                   const meta = TYPE_META[item.type];
                   const key = item.type + "-" + item.id;
                   return (
-                    <View key={key} style={{ padding: 14, borderRadius: 18, backgroundColor: colors.surface, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.line }}>
+                    <View key={key} style={{ padding: 14, borderRadius: 0, backgroundColor: colors.surface, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.line }}>
                       <View style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
-                        <View style={{ paddingHorizontal: 6, paddingVertical: 2, borderRadius: 5, backgroundColor: withAlpha(meta.tint, 0.12) }}>
+                        <View style={{ paddingHorizontal: 6, paddingVertical: 2, borderRadius: 0, backgroundColor: withAlpha(meta.tint, 0.12) }}>
                           <Text style={{ fontSize: 8.5, color: meta.tint, fontWeight: "600" }}>{meta.label}</Text>
                         </View>
                         <Text style={{ flex: 1, fontSize: 12.5, fontWeight: "600", color: colors.ink }} numberOfLines={1}>{item.title}</Text>
@@ -239,20 +239,20 @@ export default function AdminPanelScreen() {
                         <Pressable
                           onPress={() => review(item, true)}
                           disabled={busy === key}
-                          style={{ flex: 1, height: 34, borderRadius: 10, backgroundColor: colors.successSoft, alignItems: "center", justifyContent: "center" }}
+                          style={{ flex: 1, height: 34, borderRadius: 0, backgroundColor: colors.successSoft, alignItems: "center", justifyContent: "center" }}
                         >
                           <Text style={{ fontSize: 11, color: colors.success, fontWeight: "600" }}>{busy === key ? "处理中…" : "通过"}</Text>
                         </Pressable>
                         <Pressable
                           onPress={() => confirmReject(item)}
                           disabled={busy === key}
-                          style={{ flex: 1, height: 34, borderRadius: 10, backgroundColor: colors.dangerSoft, alignItems: "center", justifyContent: "center" }}
+                          style={{ flex: 1, height: 34, borderRadius: 0, backgroundColor: colors.dangerSoft, alignItems: "center", justifyContent: "center" }}
                         >
                           <Text style={{ fontSize: 11, color: colors.danger, fontWeight: "600" }}>驳回</Text>
                         </Pressable>
                         <Pressable
                           onPress={() => toast.show(item.excerpt, "document-text-outline")}
-                          style={{ width: 38, height: 34, borderRadius: 10, borderWidth: 1, borderColor: colors.line, alignItems: "center", justifyContent: "center" }}
+                          style={{ width: 38, height: 34, borderRadius: 0, borderWidth: 1, borderColor: colors.line, alignItems: "center", justifyContent: "center" }}
                         >
                           <Ionicons name="eye-outline" size={14} color={colors.sub} />
                         </Pressable>
@@ -273,20 +273,20 @@ export default function AdminPanelScreen() {
           </View>
         ) : (
           <View style={{ marginTop: 14 }}>
-            <View style={{ padding: 16, borderRadius: 20, backgroundColor: colors.surface, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.line }}>
+            <View style={{ padding: 16, borderRadius: 0, backgroundColor: colors.surface, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.line }}>
               <Text style={{ fontSize: 13.5, fontWeight: "700", color: colors.ink }}>站点配置</Text>
               <Text style={{ fontSize: 10.5, lineHeight: 17, color: colors.sub, marginTop: 6 }}>
                 首页横幅、快捷按钮、用户身份、卡密、会员权益等完整配置在网页端 gly 后台完成，修改会实时同步到 App。
               </Text>
               <View style={{ flexDirection: "row", alignItems: "center", gap: 6, marginTop: 12 }}>
-                <View style={{ width: 5, height: 5, borderRadius: 3, backgroundColor: online ? colors.success : colors.warning }} />
+                <View style={{ width: 5, height: 5, borderRadius: 0, backgroundColor: online ? colors.success : colors.warning }} />
                 <Text style={{ fontSize: 9.5, color: colors.faint }}>{online ? "已连接服务器" : "当前为本地演示数据"}</Text>
               </View>
               {server ? <Text numberOfLines={1} style={{ fontSize: 9.5, color: colors.faint, marginTop: 4 }}>{server}</Text> : null}
               <Btn title="打开网页后台" icon="open-outline" onPress={openWeb} full style={{ marginTop: 14 }} />
             </View>
 
-            <View style={{ marginTop: 14, padding: 16, borderRadius: 20, backgroundColor: colors.surface, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.line }}>
+            <View style={{ marginTop: 14, padding: 16, borderRadius: 0, backgroundColor: colors.surface, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.line }}>
               <Text style={{ fontSize: 13.5, fontWeight: "700", color: colors.ink }}>当前站点</Text>
               <View style={{ marginTop: 10, gap: 8 }}>
                 <View style={{ flexDirection: "row", justifyContent: "space-between" }}>
@@ -309,7 +309,7 @@ export default function AdminPanelScreen() {
                 exitAdmin();
                 router.back();
               }}
-              style={{ marginTop: 14, height: 46, borderRadius: 14, borderWidth: 1, borderColor: colors.line, alignItems: "center", justifyContent: "center", backgroundColor: colors.surface }}
+              style={{ marginTop: 14, height: 46, borderRadius: 0, borderWidth: 1, borderColor: colors.line, alignItems: "center", justifyContent: "center", backgroundColor: colors.surface }}
             >
               <Text style={{ fontSize: 12.5, color: colors.danger }}>退出管理中心</Text>
             </Pressable>

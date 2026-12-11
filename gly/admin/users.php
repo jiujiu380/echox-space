@@ -20,6 +20,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
             $title = mb_substr(trim((string) ($_POST['title'] ?? '')), 0, 20);
             $coins = max(0, (int) ($_POST['coins'] ?? $user['coins']));
             $bio = mb_substr(trim((string) ($_POST['bio'] ?? '')), 0, 200);
+            $phone = trim((string) ($_POST['phone'] ?? ''));
             $status = isset($_POST['status']) ? 1 : 0;
             $vipUntil = trim((string) ($_POST['vip_until'] ?? ''));
             $vipSql = $vipUntil !== '' ? $vipUntil . ' 23:59:59' : null;
@@ -27,8 +28,8 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
             if (mb_strlen($nickname) < 2) {
                 $notice = '昵称至少 2 个字符';
             } else {
-                db()->prepare('UPDATE users SET nickname = ?, role = ?, level = ?, title = ?, coins = ?, bio = ?, status = ?, vip_until = ? WHERE id = ?')
-                    ->execute([$nickname, $role, $level, $title, $coins, $bio, $status, $vipSql, $id]);
+                db()->prepare('UPDATE users SET nickname = ?, role = ?, level = ?, title = ?, coins = ?, bio = ?, phone = ?, status = ?, vip_until = ? WHERE id = ?')
+                    ->execute([$nickname, $role, $level, $title, $coins, $bio, $phone, $status, $vipSql, $id]);
                 if ($password !== '') {
                     db()->prepare('UPDATE users SET password_hash = ? WHERE id = ?')->execute([password_hash($password, PASSWORD_DEFAULT), $id]);
                 }
@@ -121,7 +122,7 @@ render_header('用户管理', '身份、等级、会员与回声币都在这里�
             <td>
               <div class="cell-user">
                 <span class="avatar-sm" style="width:34px;height:34px"><?= e(mb_substr((string) $row['nickname'], 0, 1)) ?></span>
-                <div><div class="cell-title" style="font-size:11.5px"><?= e($row['nickname']) ?></div><div class="cell-sub">UID <?= e($row['uid']) ?> · <?= e($row['email']) ?></div></div>
+                <div><div class="cell-title" style="font-size:11.5px"><?= e($row['nickname']) ?></div><div class="cell-sub">UID <?= e($row['uid']) ?> · <?= e($row['email']) ?><?= $row['phone'] ? ' · ' . e($row['phone']) : '' ?></div></div>
               </div>
             </td>
             <td><span class="badge badge-<?= $row['role'] === 'admin' ? 'admin' : ($row['role'] === 'reviewer' ? 'brand' : ($row['role'] === 'vip' ? 'gold' : 'muted')) ?>"><?= e(role_title((string) $row['role'])) ?></span></td>
@@ -166,6 +167,7 @@ render_header('用户管理', '身份、等级、会员与回声币都在这里�
           <div class="field"><label>等级</label><input type="number" name="level" min="1" max="99" value="<?= (int) $edit['level'] ?>"></div>
           <div class="field"><label>专属头衔</label><input type="text" name="title" value="<?= e($edit['title']) ?>" placeholder="留空显示身份名称"></div>
           <div class="field"><label>回声币</label><input type="number" name="coins" min="0" value="<?= (int) $edit['coins'] ?>"></div>
+          <div class="field"><label>手机号</label><input type="text" name="phone" value="<?= e($edit['phone'] ?? '') ?>"></div>
           <div class="field"><label>会员到期</label><input type="date" name="vip_until" value="<?= $edit['vip_until'] ? date('Y-m-d', strtotime((string) $edit['vip_until'])) : '' ?>"></div>
           <div class="field"><label>重置密码</label><input type="text" name="password" placeholder="留空不修改"></div>
         </div>

@@ -35,7 +35,7 @@ export default function SettingsScreen() {
       <PageHeader title="设置" subtitle="让回声空间更像你" />
       <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingHorizontal: 18, paddingTop: 6, paddingBottom: 36 }}>
         <Text style={{ fontSize: 10.5, color: colors.faint, marginBottom: 8, marginLeft: 4 }}>外观</Text>
-        <View style={{ borderRadius: 20, backgroundColor: colors.surface, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.line, paddingHorizontal: 14 }}>
+        <View style={{ borderRadius: 0, backgroundColor: colors.surface, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.line, paddingHorizontal: 14 }}>
           {THEMES.map((item, index) => {
             const active = mode === item.key;
             return (
@@ -50,27 +50,27 @@ export default function SettingsScreen() {
                   borderBottomColor: colors.line
                 }}
               >
-                <View style={{ width: 32, height: 32, borderRadius: 10, backgroundColor: active ? colors.brandSoft : colors.surfaceAlt, alignItems: "center", justifyContent: "center", marginRight: 11 }}>
+                <View style={{ width: 32, height: 32, borderRadius: 0, backgroundColor: active ? colors.brandSoft : colors.surfaceAlt, alignItems: "center", justifyContent: "center", marginRight: 11 }}>
                   <Ionicons name={item.icon} size={16} color={active ? colors.brand : colors.sub} />
                 </View>
                 <View style={{ flex: 1 }}>
                   <Text style={{ fontSize: 13, color: colors.ink, fontWeight: active ? "600" : "400" }}>{item.label}</Text>
                   <Text style={{ fontSize: 9.5, color: colors.faint, marginTop: 2 }}>{item.hint}</Text>
                 </View>
-                {active ? <Ionicons name="checkmark-circle" size={18} color={colors.brand} /> : <View style={{ width: 18, height: 18, borderRadius: 9, borderWidth: 1, borderColor: colors.line }} />}
+                {active ? <Ionicons name="checkmark-circle" size={18} color={colors.brand} /> : <View style={{ width: 18, height: 18, borderRadius: 0, borderWidth: 1, borderColor: colors.line }} />}
               </Pressable>
             );
           })}
         </View>
 
         <Text style={{ fontSize: 10.5, color: colors.faint, marginTop: 20, marginBottom: 8, marginLeft: 4 }}>账号</Text>
-        <View style={{ borderRadius: 20, backgroundColor: colors.surface, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.line, paddingHorizontal: 14 }}>
+        <View style={{ borderRadius: 0, backgroundColor: colors.surface, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.line, paddingHorizontal: 14 }}>
           <View style={{ flexDirection: "row", alignItems: "center", paddingVertical: 13 }}>
             <View style={{ flex: 1 }}>
               <Text style={{ fontSize: 13, color: colors.ink }}>{signedIn ? user.name : "未登录"}</Text>
               <Text style={{ fontSize: 9.5, color: colors.faint, marginTop: 2 }}>UID {signedIn ? user.uid : "—"} · {user.title || "回声旅人"}</Text>
             </View>
-            <Pressable onPress={() => router.push("/login")} style={{ paddingHorizontal: 12, height: 30, borderRadius: 15, backgroundColor: colors.brandSoft, alignItems: "center", justifyContent: "center" }}>
+            <Pressable onPress={() => router.push("/login")} style={{ paddingHorizontal: 12, height: 30, borderRadius: 0, backgroundColor: colors.brandSoft, alignItems: "center", justifyContent: "center" }}>
               <Text style={{ fontSize: 10.5, color: colors.brand, fontWeight: "600" }}>{signedIn ? "切换账号" : "登录"}</Text>
             </Pressable>
           </View>
@@ -88,9 +88,9 @@ export default function SettingsScreen() {
         </View>
 
         <Text style={{ fontSize: 10.5, color: colors.faint, marginTop: 20, marginBottom: 8, marginLeft: 4 }}>服务器</Text>
-        <View style={{ borderRadius: 20, backgroundColor: colors.surface, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.line, padding: 14 }}>
+        <View style={{ borderRadius: 0, backgroundColor: colors.surface, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.line, padding: 14 }}>
           <View style={{ flexDirection: "row", alignItems: "center", gap: 6, marginBottom: 8 }}>
-            <View style={{ width: 5, height: 5, borderRadius: 3, backgroundColor: online ? colors.success : colors.warning }} />
+            <View style={{ width: 5, height: 5, borderRadius: 0, backgroundColor: online ? colors.success : colors.warning }} />
             <Text style={{ fontSize: 9.5, color: colors.faint }}>{online ? "已连接 · " + server : server ? "未连接，检查地址后重试" : "本地演示数据（未连接服务器）"}</Text>
           </View>
           <TextInput
@@ -102,7 +102,7 @@ export default function SettingsScreen() {
             placeholderTextColor={colors.faint}
             style={{
               height: 44,
-              borderRadius: 12,
+              borderRadius: 0,
               borderWidth: 1,
               borderColor: colors.line,
               backgroundColor: colors.surfaceAlt,
@@ -118,7 +118,7 @@ export default function SettingsScreen() {
                 void refresh();
                 toast.show("正在刷新数据", "refresh-outline");
               }}
-              style={{ width: 42, height: 34, borderRadius: 17, borderWidth: 1, borderColor: colors.line, alignItems: "center", justifyContent: "center" }}
+              style={{ width: 42, height: 34, borderRadius: 0, borderWidth: 1, borderColor: colors.line, alignItems: "center", justifyContent: "center" }}
             >
               <Ionicons name="refresh" size={16} color={colors.sub} />
             </Pressable>
@@ -129,7 +129,7 @@ export default function SettingsScreen() {
         </View>
 
         <Text style={{ fontSize: 10.5, color: colors.faint, marginTop: 20, marginBottom: 8, marginLeft: 4 }}>其他</Text>
-        <View style={{ borderRadius: 20, backgroundColor: colors.surface, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.line, paddingHorizontal: 14 }}>
+        <View style={{ borderRadius: 0, backgroundColor: colors.surface, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.line, paddingHorizontal: 14 }}>
           {[
             { label: "帮助与反馈", icon: "help-buoy-outline" as const, onPress: () => router.push("/help") },
             { label: "关于我们", icon: "information-circle-outline" as const, onPress: () => router.push("/about") },

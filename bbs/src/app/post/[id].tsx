@@ -59,7 +59,7 @@ export default function PostDetailScreen() {
               style={{
                 width: 38,
                 height: 38,
-                borderRadius: 19,
+                borderRadius: 0,
                 alignItems: "center",
                 justifyContent: "center",
                 backgroundColor: colors.surface,
@@ -90,7 +90,7 @@ export default function PostDetailScreen() {
                 style={{
                   paddingHorizontal: 12,
                   height: 30,
-                  borderRadius: 15,
+                  borderRadius: 0,
                   borderWidth: 1,
                   borderColor: colors.line,
                   alignItems: "center",
@@ -104,7 +104,7 @@ export default function PostDetailScreen() {
             <Text style={{ fontSize: 15.2, lineHeight: 25, color: colors.ink, marginTop: 18 }}>{post.content}</Text>
 
             {post.images.map((img, index) => (
-              <View key={index} style={{ marginTop: 12, borderRadius: 16, overflow: "hidden", backgroundColor: colors.surfaceAlt }}>
+              <View key={index} style={{ marginTop: 12, borderRadius: 0, overflow: "hidden", backgroundColor: colors.surfaceAlt }}>
                 <View style={{ width: "100%", aspectRatio: 4 / 3 }}>
                   <Image
                     source={typeof img === "string" ? { uri: img } : img}
@@ -116,7 +116,7 @@ export default function PostDetailScreen() {
             ))}
 
             <View style={{ flexDirection: "row", alignItems: "center", gap: 8, marginTop: 16 }}>
-              <View style={{ paddingHorizontal: 8, paddingVertical: 4, borderRadius: 8, backgroundColor: colors.brandSoft }}>
+              <View style={{ paddingHorizontal: 8, paddingVertical: 4, borderRadius: 0, backgroundColor: colors.brandSoft }}>
                 <Text style={{ fontSize: 10.5, color: colors.brand, fontWeight: "600" }}># {post.board.name}</Text>
               </View>
               <View style={{ flex: 1 }} />
@@ -205,7 +205,7 @@ export default function PostDetailScreen() {
             style={{
               flex: 1,
               height: 38,
-              borderRadius: 19,
+              borderRadius: 0,
               backgroundColor: colors.surfaceAlt,
               paddingHorizontal: 14,
               fontSize: 13,
@@ -220,7 +220,7 @@ export default function PostDetailScreen() {
             style={{
               width: 38,
               height: 38,
-              borderRadius: 19,
+              borderRadius: 0,
               alignItems: "center",
               justifyContent: "center",
               backgroundColor: text.trim() ? colors.brand : colors.surfaceAlt

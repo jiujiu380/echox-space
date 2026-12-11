@@ -41,7 +41,7 @@ export default function RankingScreen() {
 
         <View style={{ alignItems: "center", marginTop: 12 }}>
           <View style={{ flexDirection: "row", alignItems: "center", gap: 5 }}>
-            <View style={{ width: 5, height: 5, borderRadius: 3, backgroundColor: colors.success }} />
+            <View style={{ width: 5, height: 5, borderRadius: 0, backgroundColor: colors.success }} />
             <Text style={{ fontSize: 9.5, color: colors.faint }}>排行实时更新 · 每日 00:00 结算</Text>
           </View>
         </View>
@@ -57,7 +57,7 @@ export default function RankingScreen() {
                 ) : (
                   <View style={{ height: 22 }} />
                 )}
-                <View style={{ padding: 2, borderRadius: 999, borderWidth: 2, borderColor: first ? colors.gold : entry.rank === 2 ? colors.faint : "#C98B5A" }}>
+                <View style={{ padding: 2, borderRadius: 0, borderWidth: 2, borderColor: first ? colors.gold : entry.rank === 2 ? colors.faint : "#C98B5A" }}>
                   <Avatar user={entry.user} size={size} />
                 </View>
                 <Text numberOfLines={1} style={{ fontSize: first ? 13 : 12, fontWeight: "700", color: colors.ink, marginTop: 7, maxWidth: 94 }}>
@@ -69,8 +69,8 @@ export default function RankingScreen() {
                   style={{
                     width: "100%",
                     height: first ? 54 : entry.rank === 2 ? 40 : 32,
-                    borderTopLeftRadius: 12,
-                    borderTopRightRadius: 12,
+                    borderTopLeftRadius: 0,
+                    borderTopRightRadius: 0,
                     marginTop: 9,
                     alignItems: "center",
                     justifyContent: "center"
@@ -83,7 +83,7 @@ export default function RankingScreen() {
           })}
         </View>
 
-        <View style={{ marginTop: 18, borderRadius: 18, backgroundColor: colors.surface, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.line, paddingHorizontal: 14 }}>
+        <View style={{ marginTop: 18, borderRadius: 0, backgroundColor: colors.surface, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.line, paddingHorizontal: 14 }}>
           {rest.map((entry, index) => (
             <View
               key={entry.rank}

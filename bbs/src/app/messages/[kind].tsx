@@ -39,14 +39,14 @@ export default function MessageKindScreen() {
             alignItems: "center",
             gap: 12,
             padding: 14,
-            borderRadius: 18,
+            borderRadius: 0,
             backgroundColor: withAlpha(meta.tint, isDark ? 0.14 : 0.08),
             borderWidth: StyleSheet.hairlineWidth,
             borderColor: withAlpha(meta.tint, 0.18),
             marginBottom: 14
           }}
         >
-          <View style={{ width: 40, height: 40, borderRadius: 13, backgroundColor: withAlpha(meta.tint, 0.16), alignItems: "center", justifyContent: "center" }}>
+          <View style={{ width: 40, height: 40, borderRadius: 0, backgroundColor: withAlpha(meta.tint, 0.16), alignItems: "center", justifyContent: "center" }}>
             <Ionicons name={meta.icon} size={19} color={meta.tint} />
           </View>
           <View style={{ flex: 1 }}>
@@ -68,7 +68,7 @@ export default function MessageKindScreen() {
                 {item.from ? (
                   <Avatar user={item.from} size={38} />
                 ) : (
-                  <View style={{ width: 38, height: 38, borderRadius: 13, backgroundColor: withAlpha(meta.tint, 0.12), alignItems: "center", justifyContent: "center" }}>
+                  <View style={{ width: 38, height: 38, borderRadius: 0, backgroundColor: withAlpha(meta.tint, 0.12), alignItems: "center", justifyContent: "center" }}>
                     <Ionicons name={meta.icon} size={18} color={meta.tint} />
                   </View>
                 )}
@@ -77,7 +77,7 @@ export default function MessageKindScreen() {
                     <Text style={{ fontSize: 13, fontWeight: "600", color: colors.ink, flex: 1 }} numberOfLines={1}>
                       {item.title}
                     </Text>
-                    {!item.read ? <View style={{ width: 6, height: 6, borderRadius: 3, backgroundColor: colors.brand, marginLeft: 8 }} /> : null}
+                    {!item.read ? <View style={{ width: 6, height: 6, borderRadius: 0, backgroundColor: colors.brand, marginLeft: 8 }} /> : null}
                     <Text style={{ fontSize: 9, color: colors.faint, marginLeft: 8 }}>{timeAgo(item.createdAt)}</Text>
                   </View>
                   <Text style={{ fontSize: 11.5, lineHeight: 18, color: colors.sub, marginTop: 5 }} numberOfLines={3}>
@@ -104,7 +104,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "flex-start",
     padding: 14,
-    borderRadius: 18,
+    borderRadius: 0,
     borderWidth: StyleSheet.hairlineWidth
   }
 });

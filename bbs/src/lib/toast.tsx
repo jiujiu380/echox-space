@@ -76,14 +76,10 @@ const styles = StyleSheet.create({
     gap: 8,
     paddingHorizontal: 16,
     paddingVertical: 11,
-    borderRadius: 999,
+    borderRadius: 0,
     borderWidth: StyleSheet.hairlineWidth,
     maxWidth: 360,
-    shadowColor: "#000",
-    shadowOpacity: 0.18,
-    shadowRadius: 18,
-    shadowOffset: { width: 0, height: 8 },
-    elevation: 8
+
   },
   text: { fontSize: 13, fontWeight: "500", flexShrink: 1 }
 });

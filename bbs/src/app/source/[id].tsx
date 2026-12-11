@@ -18,6 +18,7 @@ import { useApp } from "../../lib/app-context";
 import { compact, fullDate } from "../../lib/format";
 import { useTheme } from "../../lib/theme-context";
 import { useToast } from "../../lib/toast";
+import { mono } from "../../theme";
 
 export default function SourceDetailScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -70,7 +71,7 @@ export default function SourceDetailScreen() {
             style={{
               width: 38,
               height: 38,
-              borderRadius: 19,
+              borderRadius: 0,
               alignItems: "center",
               justifyContent: "center",
               backgroundColor: colors.surface,
@@ -86,7 +87,7 @@ export default function SourceDetailScreen() {
         <View style={{ paddingHorizontal: 18 }}>
           <View
             style={{
-              borderRadius: 24,
+              borderRadius: 0,
               overflow: "hidden",
               backgroundColor: colors.surface,
               borderWidth: StyleSheet.hairlineWidth,
@@ -96,28 +97,21 @@ export default function SourceDetailScreen() {
             }}
           >
             <LinearGradient colors={[colors.brandSoft, colors.surface]} style={StyleSheet.absoluteFill} />
-            <View pointerEvents="none" style={StyleSheet.absoluteFill}>
-              <View style={{ position: "absolute", right: -60, top: -80, width: 240, height: 240, borderRadius: 120, borderWidth: 1, borderColor: colors.brandGhost }} />
-              <View style={{ position: "absolute", right: 20, top: -20, width: 140, height: 140, borderRadius: 70, borderWidth: 1, borderColor: colors.brandGhost }} />
-            </View>
-            <View style={{ position: "absolute", left: 14, top: 14, paddingHorizontal: 8, paddingVertical: 3.5, borderRadius: 7, backgroundColor: colors.surface, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.line }}>
+            <View style={{ position: "absolute", left: 14, top: 14, paddingHorizontal: 8, paddingVertical: 3.5, borderRadius: 0, backgroundColor: colors.surface, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.line }}>
               <Text style={{ fontSize: 9.5, color: colors.brand, fontWeight: "600" }}>源码空间</Text>
             </View>
-            <View style={{ position: "absolute", right: 14, top: 14, paddingHorizontal: 8, paddingVertical: 3.5, borderRadius: 7, backgroundColor: colors.ink }}>
+            <View style={{ position: "absolute", right: 14, top: 14, paddingHorizontal: 8, paddingVertical: 3.5, borderRadius: 0, backgroundColor: colors.ink }}>
               <Text style={{ fontSize: 9.5, color: colors.bg, fontWeight: "600", letterSpacing: 0.4 }}>v{source.version}</Text>
             </View>
             <View
               style={{
-                width: 210,
+                width: 230,
                 aspectRatio: Math.max(0.6, Math.min(1.4, source.coverAspect)),
-                borderRadius: 18,
+                borderRadius: 0,
                 overflow: "hidden",
                 backgroundColor: colors.surfaceAlt,
-                shadowColor: colors.ink,
-                shadowOpacity: 0.22,
-                shadowRadius: 20,
-                shadowOffset: { width: 0, height: 12 },
-                elevation: 12,
+                borderWidth: 1,
+                borderColor: colors.line,
                 marginTop: 8
               }}
             >
@@ -127,11 +121,15 @@ export default function SourceDetailScreen() {
                 resizeMode="cover"
               />
             </View>
+            <View style={{ width: 230, marginTop: 10, flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}>
+              <Text style={{ fontSize: 8, letterSpacing: 1.4, color: colors.faint, fontFamily: mono }}>NO.{String(source.id).padStart(3, "0")}</Text>
+              <Text style={{ fontSize: 8, letterSpacing: 1.2, color: colors.faint, fontFamily: mono }}>COVER / PREVIEW</Text>
+            </View>
           </View>
 
           <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 6, marginTop: 16 }}>
             {source.tags.map((tag) => (
-              <View key={tag} style={{ paddingHorizontal: 9, paddingVertical: 4, borderRadius: 7, backgroundColor: colors.brandSoft }}>
+              <View key={tag} style={{ paddingHorizontal: 9, paddingVertical: 4, borderRadius: 0, backgroundColor: colors.brandSoft }}>
                 <Text style={{ fontSize: 10, color: colors.brand, fontWeight: "600" }}>#{tag}</Text>
               </View>
             ))}
@@ -146,7 +144,7 @@ export default function SourceDetailScreen() {
               flexDirection: "row",
               marginTop: 16,
               paddingVertical: 14,
-              borderRadius: 16,
+              borderRadius: 0,
               backgroundColor: colors.surface,
               borderWidth: StyleSheet.hairlineWidth,
               borderColor: colors.line
@@ -173,7 +171,7 @@ export default function SourceDetailScreen() {
               alignItems: "center",
               marginTop: 14,
               padding: 12,
-              borderRadius: 16,
+              borderRadius: 0,
               backgroundColor: colors.surface,
               borderWidth: StyleSheet.hairlineWidth,
               borderColor: colors.line
@@ -188,7 +186,7 @@ export default function SourceDetailScreen() {
             </View>
             <Pressable
               onPress={() => toast.show("关注功能即将开放", "person-add-outline")}
-              style={{ paddingHorizontal: 12, height: 30, borderRadius: 15, borderWidth: 1, borderColor: colors.line, alignItems: "center", justifyContent: "center" }}
+              style={{ paddingHorizontal: 12, height: 30, borderRadius: 0, borderWidth: 1, borderColor: colors.line, alignItems: "center", justifyContent: "center" }}
             >
               <Text style={{ fontSize: 11, color: colors.sub }}>关注</Text>
             </Pressable>
@@ -200,13 +198,13 @@ export default function SourceDetailScreen() {
           <Text style={{ fontSize: 14.5, fontWeight: "700", color: colors.ink, marginTop: 24, marginBottom: 12 }}>预览</Text>
           <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 10 }}>
             {source.screenshots.map((img, index) => (
-              <View key={index} style={{ width: 228, height: 150, borderRadius: 14, overflow: "hidden", backgroundColor: colors.surfaceAlt }}>
+              <View key={index} style={{ width: 228, height: 150, borderRadius: 0, overflow: "hidden", backgroundColor: colors.surfaceAlt }}>
                 <Image source={typeof img === "string" ? { uri: img } : img} style={{ width: "100%", height: "100%" }} resizeMode="cover" />
               </View>
             ))}
           </ScrollView>
 
-          <View style={{ marginTop: 24, borderRadius: 16, backgroundColor: colors.surface, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.line, paddingHorizontal: 14 }}>
+          <View style={{ marginTop: 24, borderRadius: 0, backgroundColor: colors.surface, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.line, paddingHorizontal: 14 }}>
             {[
               { label: "资源类型", value: "源码 / 开源项目" },
               { label: "运行环境", value: source.tags.slice(0, 2).join(" · ") },

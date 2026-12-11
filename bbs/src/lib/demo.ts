@@ -49,6 +49,8 @@ export const users: User[] = [
     coins: 2860,
     joinedAt: "2025-11-18",
     bio: "把想法做成回声。",
+    email: "hello@echox.space",
+    phone: "138 0013 8000",
     inviteCode: "ECHO8K2M"
   },
   { id: 1025, uid: "100025", name: "陈墨", level: 6, role: "user", coins: 940, joinedAt: "2025-12-02", bio: "写点小工具，偶尔写诗。" },

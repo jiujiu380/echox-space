@@ -3,12 +3,14 @@ import { RefreshControl, ScrollView, Text, View } from "react-native";
 import { BannerCarousel } from "../../components/BannerCarousel";
 import { PostCard } from "../../components/PostCard";
 import { QuickGrid } from "../../components/QuickGrid";
-import { EmptyState, Logo, Screen, SectionTitle } from "../../components/ui";
+import { EmptyState, MicroLabel, Screen, SectionTitle, TopBar } from "../../components/ui";
 import { useApp } from "../../lib/app-context";
 import { useTheme } from "../../lib/theme-context";
+import { useRouter } from "expo-router";
 
 export default function HomeScreen() {
   const { colors } = useTheme();
+  const router = useRouter();
   const { home, refresh } = useApp();
   const [refreshing, setRefreshing] = useState(false);
 
@@ -26,9 +28,10 @@ export default function HomeScreen() {
 
   return (
     <Screen>
+      <TopBar />
       <ScrollView
         showsVerticalScrollIndicator={false}
-        contentContainerStyle={{ paddingBottom: 120 }}
+        contentContainerStyle={{ paddingBottom: 100 }}
         refreshControl={
           <RefreshControl
             refreshing={refreshing}
@@ -39,30 +42,41 @@ export default function HomeScreen() {
           />
         }
       >
-        <View style={{ alignItems: "center", paddingTop: 8, paddingBottom: 20 }}>
-          <Logo width={144} />
-          <Text style={{ fontSize: 9, letterSpacing: 3.2, color: colors.faint, marginTop: 7, fontWeight: "600" }}>
-            ECHO SPACE
-          </Text>
+        <View style={{ paddingHorizontal: 16, paddingTop: 16 }}>
+          <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", marginBottom: 10 }}>
+            <MicroLabel>ECHO SPACE · FEED</MicroLabel>
+            <Text style={{ fontSize: 8, letterSpacing: 1.2, color: colors.faint }}>
+              {new Date().getFullYear()}.{String(new Date().getMonth() + 1).padStart(2, "0")}.{String(new Date().getDate()).padStart(2, "0")}
+            </Text>
+          </View>
+          {showBanner ? <BannerCarousel banners={home.banners} interval={config.bannerInterval} /> : null}
         </View>
 
-        {showBanner ? (
-          <BannerCarousel banners={home.banners} interval={config.bannerInterval} />
-        ) : null}
-
-        <View style={{ paddingHorizontal: 18, marginTop: showBanner ? 16 : 4 }}>
+        <View style={{ paddingHorizontal: 16, marginTop: 12 }}>
           <QuickGrid items={home.quickButtons} textSize={config.quickTextSize} />
         </View>
 
-        <View style={{ paddingHorizontal: 18, marginTop: 26 }}>
-          <SectionTitle title="最新回声" caption="此刻，大家在分享什么" />
-          <View style={{ marginTop: 14 }}>
+        <View style={{ paddingHorizontal: 16 }}>
+          <SectionTitle
+            title="最新回声"
+            label="LATEST ECHOES"
+            caption="此刻，大家在分享什么"
+            action="全部"
+            onAction={() => router.push("/search")}
+          />
+          <View style={{ borderLeftWidth: 1, borderRightWidth: 1, borderBottomWidth: 1, borderColor: colors.line }}>
             {home.posts.length ? (
-              home.posts.map((post) => <PostCard key={post.id} post={post} />)
+              home.posts.map((post, index) => (
+                <PostCard key={post.id} post={post} last={index === home.posts.length - 1} />
+              ))
             ) : (
               <EmptyState icon="chatbubbles-outline" title="还没有回声" desc="成为第一个在这里说话的人。" />
             )}
           </View>
+        </View>
+
+        <View style={{ alignItems: "center", paddingTop: 24 }}>
+          <Text style={{ fontSize: 8, letterSpacing: 2.4, color: colors.faint }}>ECHO SPACE · 2026</Text>
         </View>
       </ScrollView>
     </Screen>

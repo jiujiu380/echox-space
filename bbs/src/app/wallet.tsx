@@ -61,19 +61,15 @@ export default function WalletScreen() {
     <Screen edges={["top", "bottom"]}>
       <PageHeader title="我的钱包" subtitle="回声币 · 让每一次参与都有回响" />
       <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingHorizontal: 18, paddingTop: 6, paddingBottom: 36 }}>
-        <View style={{ borderRadius: 24, overflow: "hidden" }}>
+        <View style={{ borderRadius: 0, overflow: "hidden" }}>
           <LinearGradient
             colors={isDark ? ["#0C1A2D", "#12345C"] : ["#0B1A2E", "#13417A"]}
             start={{ x: 0, y: 0 }}
             end={{ x: 1, y: 1 }}
             style={{ padding: 20 }}
           >
-            <View pointerEvents="none" style={StyleSheet.absoluteFill}>
-              <View style={{ position: "absolute", right: -40, top: -50, width: 190, height: 190, borderRadius: 95, borderWidth: 1, borderColor: "rgba(255,255,255,0.12)" }} />
-              <View style={{ position: "absolute", right: 20, top: -8, width: 110, height: 110, borderRadius: 55, borderWidth: 1, borderColor: "rgba(255,255,255,0.08)" }} />
-            </View>
             <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
-              <View style={{ width: 26, height: 26, borderRadius: 13, backgroundColor: "rgba(255,255,255,0.14)", alignItems: "center", justifyContent: "center", borderWidth: 1, borderColor: "rgba(255,255,255,0.2)" }}>
+              <View style={{ width: 26, height: 26, borderRadius: 0, backgroundColor: "rgba(255,255,255,0.14)", alignItems: "center", justifyContent: "center", borderWidth: 1, borderColor: "rgba(255,255,255,0.2)" }}>
                 <Text style={{ color: "#FFFFFF", fontSize: 13, fontWeight: "700" }}>E</Text>
               </View>
               <Text style={{ fontSize: 11, color: "rgba(226,239,255,0.7)" }}>{user.name} 的回声币</Text>
@@ -100,7 +96,7 @@ export default function WalletScreen() {
               style={({ pressed }) => ({
                 flex: 1,
                 paddingVertical: 14,
-                borderRadius: 18,
+                borderRadius: 0,
                 backgroundColor: colors.surface,
                 borderWidth: StyleSheet.hairlineWidth,
                 borderColor: colors.line,
@@ -108,7 +104,7 @@ export default function WalletScreen() {
                 opacity: pressed ? 0.85 : 1
               })}
             >
-              <View style={{ width: 34, height: 34, borderRadius: 12, backgroundColor: withAlpha(action.tint, isDark ? 0.2 : 0.11), alignItems: "center", justifyContent: "center" }}>
+              <View style={{ width: 34, height: 34, borderRadius: 0, backgroundColor: withAlpha(action.tint, isDark ? 0.2 : 0.11), alignItems: "center", justifyContent: "center" }}>
                 <Ionicons name={action.icon} size={17} color={action.tint} />
               </View>
               <Text style={{ fontSize: 12, fontWeight: "600", color: colors.ink, marginTop: 8 }}>{action.title}</Text>
@@ -122,7 +118,7 @@ export default function WalletScreen() {
             <Text style={{ fontSize: 15, fontWeight: "700", color: colors.ink }}>收支明细</Text>
             <Text style={{ fontSize: 10, color: colors.faint }}>最近 30 天</Text>
           </View>
-          <View style={{ borderRadius: 18, backgroundColor: colors.surface, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.line, paddingHorizontal: 14 }}>
+          <View style={{ borderRadius: 0, backgroundColor: colors.surface, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.line, paddingHorizontal: 14 }}>
             {wallet.logs.map((log, index) => {
               const positive = log.amount > 0;
               const tint = positive ? colors.success : log.type === "lottery" ? colors.gold : colors.danger;
@@ -145,7 +141,7 @@ export default function WalletScreen() {
                     borderBottomColor: colors.line
                   }}
                 >
-                  <View style={{ width: 32, height: 32, borderRadius: 10, backgroundColor: withAlpha(tint, 0.1), alignItems: "center", justifyContent: "center" }}>
+                  <View style={{ width: 32, height: 32, borderRadius: 0, backgroundColor: withAlpha(tint, 0.1), alignItems: "center", justifyContent: "center" }}>
                     <Ionicons name={icon} size={16} color={tint} />
                   </View>
                   <View style={{ flex: 1, marginLeft: 10 }}>
@@ -177,13 +173,13 @@ export default function WalletScreen() {
               right: 0,
               bottom: 0,
               backgroundColor: colors.surface,
-              borderTopLeftRadius: 26,
-              borderTopRightRadius: 26,
+              borderTopLeftRadius: 0,
+              borderTopRightRadius: 0,
               padding: 20,
               paddingBottom: 28
             }}
           >
-            <View style={{ width: 36, height: 4, borderRadius: 2, backgroundColor: colors.line, alignSelf: "center", marginBottom: 18 }} />
+            <View style={{ width: 36, height: 4, borderRadius: 0, backgroundColor: colors.line, alignSelf: "center", marginBottom: 18 }} />
             <Text style={{ fontSize: 18, fontWeight: "700", color: colors.ink }}>提现回声币</Text>
             <Text style={{ fontSize: 10.5, color: colors.faint, marginTop: 5 }}>可提现 {wallet.withdrawable.toLocaleString()} 回声币</Text>
             <TextInput
@@ -194,7 +190,7 @@ export default function WalletScreen() {
               placeholderTextColor={colors.faint}
               style={{
                 height: 52,
-                borderRadius: 14,
+                borderRadius: 0,
                 borderWidth: 1,
                 borderColor: colors.line,
                 backgroundColor: colors.surfaceAlt,
@@ -213,7 +209,7 @@ export default function WalletScreen() {
                   style={{
                     flex: 1,
                     height: 38,
-                    borderRadius: 11,
+                    borderRadius: 0,
                     alignItems: "center",
                     justifyContent: "center",
                     backgroundColor: channel === item ? colors.brandSoft : colors.surfaceAlt,
@@ -227,7 +223,7 @@ export default function WalletScreen() {
             </View>
             <Pressable
               onPress={submit}
-              style={{ height: 48, borderRadius: 15, backgroundColor: colors.brand, alignItems: "center", justifyContent: "center", marginTop: 18 }}
+              style={{ height: 48, borderRadius: 0, backgroundColor: colors.brand, alignItems: "center", justifyContent: "center", marginTop: 18 }}
             >
               <Text style={{ color: "#FFFFFF", fontSize: 14, fontWeight: "700" }}>确认提现</Text>
             </Pressable>

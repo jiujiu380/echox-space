@@ -180,35 +180,34 @@ a{color:#8fc1ff}
 .wrap{max-width:1040px;margin:0 auto}
 .brand{display:flex;align-items:center;gap:12px;margin-bottom:26px}
 .brand img{height:32px}
-.brand span{font-size:10px;letter-spacing:2px;color:rgba(201,215,234,.45);border:1px solid rgba(255,255,255,.12);padding:3px 7px;border-radius:4px}
-.hero{display:flex;justify-content:space-between;gap:24px;align-items:flex-end;margin-bottom:26px}
+.brand span{font-size:10px;letter-spacing:2px;color:rgba(201,215,234,.45);border:1px solid rgba(255,255,255,.12);padding:3px 7px;border-radius: 0;justify-content:space-between;gap:24px;align-items:flex-end;margin-bottom:26px}
 h1{font-size:30px;margin:0 0 8px;letter-spacing:-.6px}
 .hero p{margin:0;font-size:12px;line-height:1.8;color:rgba(214,231,252,.55);max-width:540px}
 .exts{display:flex;gap:8px;flex-wrap:wrap}
-.ext{font-size:10px;padding:5px 9px;border-radius:20px;border:1px solid rgba(255,255,255,.1);color:rgba(214,231,252,.6)}
+.ext{font-size:10px;padding:5px 9px;border-radius: 0;border:1px solid rgba(255,255,255,.1);color:rgba(214,231,252,.6)}
 .ext.ok{background:rgba(58,214,162,.09);border-color:rgba(58,214,162,.2);color:#7fe3bd}
 .ext.bad{background:rgba(255,107,110,.08);border-color:rgba(255,107,110,.22);color:#ff9a9c}
-.panel{background:rgba(255,255,255,.975);border-radius:22px;padding:30px;color:#0b1524;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.panel{background:rgba(255,255,255,.975);border-radius: 0;padding:30px;color:#0b1524;box-shadow:0 30px 80px rgba(0,0,0,.35)}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .full{grid-column:1/-1}
 h2{font-size:15px;margin:0 0 14px;display:flex;align-items:center;gap:8px}
-h2:before{content:"";width:3px;height:14px;border-radius:2px;background:#2e8bff}
+h2:before{content:"";width:3px;height:14px;border-radius: 0;background:#2e8bff}
 label{display:block;font-size:10.5px;color:#5b6b81;margin-bottom:6px}
-input{width:100%;height:42px;border:1px solid #e7ecf4;border-radius:10px;padding:0 12px;font-size:12.5px;color:#0b1524;outline:none;background:#fff}
+input{width:100%;height:42px;border:1px solid #e7ecf4;border-radius: 0;padding:0 12px;font-size:12.5px;color:#0b1524;outline:none;background:#fff}
 input:focus{border-color:#2e8bff;box-shadow:0 0 0 3px rgba(46,139,255,.12)}
 .help{font-size:9.5px;color:#8c9aae;margin-top:4px;line-height:1.6}
 .section{margin-top:22px;padding-top:20px;border-top:1px solid #e7ecf4}
-.errors{background:#fdecec;color:#b02a2e;border:1px solid #f7d2d2;border-radius:12px;padding:12px 14px;margin-bottom:18px;font-size:11px;line-height:1.7}
+.errors{background:#fdecec;color:#b02a2e;border:1px solid #f7d2d2;border-radius: 0;padding:12px 14px;margin-bottom:18px;font-size:11px;line-height:1.7}
 .errors ul{margin:0;padding-left:16px}
-.btn{width:100%;height:48px;border:0;border-radius:12px;background:linear-gradient(135deg,#3d97ff,#0f62d6);color:#fff;font-size:14px;font-weight:600;cursor:pointer;margin-top:22px;box-shadow:0 12px 24px rgba(46,139,255,.26)}
-.note{background:#eaf2ff;border:1px solid #d8e6ff;color:#24548f;font-size:10.5px;line-height:1.7;padding:12px 14px;border-radius:10px;margin-top:16px}
+.btn{width:100%;height:48px;border:0;border-radius: 0;background:linear-gradient(135deg,#3d97ff,#0f62d6);color:#fff;font-size:14px;font-weight:600;cursor:pointer;margin-top:22px;box-shadow:0 12px 24px rgba(46,139,255,.26)}
+.note{background:#eaf2ff;border:1px solid #d8e6ff;color:#24548f;font-size:10.5px;line-height:1.7;padding:12px 14px;border-radius: 0;margin-top:16px}
 .success{text-align:center;padding:20px 14px}
-.success .tick{width:62px;height:62px;border-radius:50%;background:#e7f7f1;color:#0f9f6e;display:grid;place-items:center;font-size:28px;margin:0 auto 16px}
+.success .tick{width:62px;height:62px;border-radius: 0;background:#e7f7f1;color:#0f9f6e;display:grid;place-items:center;font-size:28px;margin:0 auto 16px}
 .success h2{justify-content:center;font-size:22px}.success h2:before{display:none}
 .cred{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0;text-align:left}
-.cred div{background:#f7f9fd;border:1px solid #e7ecf4;border-radius:10px;padding:11px 13px;font-size:11px}
+.cred div{background:#f7f9fd;border:1px solid #e7ecf4;border-radius: 0;padding:11px 13px;font-size:11px}
 .cred span{display:block;color:#8c9aae;font-size:9.5px;margin-bottom:3px}
-.warn{background:#fff5e2;border:1px solid #f3e3c3;color:#8a5b11;font-size:10.5px;line-height:1.7;padding:12px 14px;border-radius:10px;text-align:left;margin-top:14px}
+.warn{background:#fff5e2;border:1px solid #f3e3c3;color:#8a5b11;font-size:10.5px;line-height:1.7;padding:12px 14px;border-radius: 0;text-align:left;margin-top:14px}
 @media(max-width:760px){.grid{grid-template-columns:1fr}.hero{flex-direction:column;align-items:flex-start}.panel{padding:22px}}
 </style>
 </head>
@@ -233,7 +232,7 @@ input:focus{border-color:#2e8bff;box-shadow:0 0 0 3px rgba(46,139,255,.12)}
         <div class="tick">✓</div>
         <h2>安装程序已完成</h2>
         <p class="help">config.php 已存在。为了安全，请删除服务器上的 install.php。</p>
-        <p style="margin-top:18px"><a href="admin/login.php" style="display:inline-block;padding:12px 22px;border-radius:10px;background:#0b1524;color:#fff;text-decoration:none;font-size:13px">进入管理后台</a></p>
+        <p style="margin-top:18px"><a href="admin/login.php" style="display:inline-block;padding:12px 22px;border-radius: 0;background:#0b1524;color:#fff;text-decoration:none;font-size:13px">进入管理后台</a></p>
       </div>
     <?php elseif ($success): ?>
       <div class="success">
@@ -251,7 +250,7 @@ input:focus{border-color:#2e8bff;box-shadow:0 0 0 3px rgba(46,139,255,.12)}
         <div class="warn">
           安全提示：立即删除 <strong>install.php</strong>；登录后台后到「站点设置」修改管理密钥与应用内管理密码；首次登录 App 请使用管理员邮箱，可在「用户管理」中修改身份与密码。
         </div>
-        <p style="margin-top:18px"><a href="admin/login.php" style="display:inline-block;padding:12px 22px;border-radius:10px;background:#0b1524;color:#fff;text-decoration:none;font-size:13px">进入管理后台</a></p>
+        <p style="margin-top:18px"><a href="admin/login.php" style="display:inline-block;padding:12px 22px;border-radius: 0;background:#0b1524;color:#fff;text-decoration:none;font-size:13px">进入管理后台</a></p>
       </div>
     <?php else: ?>
       <?php if ($errors): ?>

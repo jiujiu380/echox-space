@@ -45,9 +45,9 @@ export default function RedeemScreen() {
     <Screen edges={["top", "bottom"]}>
       <PageHeader title="卡密兑换" subtitle="输入兑换码，把礼物带回家" />
       <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingHorizontal: 18, paddingTop: 6, paddingBottom: 36 }}>
-        <View style={{ borderRadius: 22, backgroundColor: colors.surface, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.line, padding: 18 }}>
+        <View style={{ borderRadius: 0, backgroundColor: colors.surface, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.line, padding: 18 }}>
           <View style={{ flexDirection: "row", alignItems: "center", gap: 10 }}>
-            <View style={{ width: 42, height: 42, borderRadius: 14, backgroundColor: colors.brandSoft, alignItems: "center", justifyContent: "center" }}>
+            <View style={{ width: 42, height: 42, borderRadius: 0, backgroundColor: colors.brandSoft, alignItems: "center", justifyContent: "center" }}>
               <Ionicons name="gift" size={20} color={colors.brand} />
             </View>
             <View style={{ flex: 1 }}>
@@ -70,7 +70,7 @@ export default function RedeemScreen() {
             style={{
               marginTop: 16,
               height: 52,
-              borderRadius: 14,
+              borderRadius: 0,
               borderWidth: 1,
               borderColor: error ? colors.danger : colors.line,
               backgroundColor: colors.surfaceAlt,
@@ -85,7 +85,7 @@ export default function RedeemScreen() {
           <Btn title={busy ? "兑换中…" : "立即兑换"} onPress={submit} loading={busy} full style={{ marginTop: 14 }} />
 
           {success ? (
-            <View style={{ marginTop: 16, padding: 14, borderRadius: 14, backgroundColor: colors.successSoft, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.success }}>
+            <View style={{ marginTop: 16, padding: 14, borderRadius: 0, backgroundColor: colors.successSoft, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.success }}>
               <View style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
                 <Ionicons name="checkmark-circle" size={16} color={colors.success} />
                 <Text style={{ fontSize: 12.5, fontWeight: "700", color: colors.success }}>兑换成功</Text>
@@ -102,14 +102,14 @@ export default function RedeemScreen() {
           ) : null}
         </View>
 
-        <View style={{ marginTop: 14, borderRadius: 18, backgroundColor: colors.surface, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.line, padding: 16 }}>
+        <View style={{ marginTop: 14, borderRadius: 0, backgroundColor: colors.surface, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.line, padding: 16 }}>
           <View style={{ flexDirection: "row", alignItems: "center", gap: 6, marginBottom: 10 }}>
             <Ionicons name="information-circle-outline" size={14} color={colors.brand} />
             <Text style={{ fontSize: 12.5, fontWeight: "700", color: colors.ink }}>温馨提示</Text>
           </View>
           {home.config.redeemTips.map((tip, index) => (
             <View key={index} style={{ flexDirection: "row", gap: 7, marginBottom: index === home.config.redeemTips.length - 1 ? 0 : 7 }}>
-              <View style={{ width: 4, height: 4, borderRadius: 2, backgroundColor: colors.brand, marginTop: 6 }} />
+              <View style={{ width: 4, height: 4, borderRadius: 0, backgroundColor: colors.brand, marginTop: 6 }} />
               <Text style={{ flex: 1, fontSize: 10.5, lineHeight: 17, color: colors.sub }}>{tip}</Text>
             </View>
           ))}
@@ -121,7 +121,7 @@ export default function RedeemScreen() {
             <Text style={{ fontSize: 10, color: colors.faint }}>共 {redeemRecords.length} 条</Text>
           </View>
           {redeemRecords.length ? (
-            <View style={{ borderRadius: 18, backgroundColor: colors.surface, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.line, paddingHorizontal: 14 }}>
+            <View style={{ borderRadius: 0, backgroundColor: colors.surface, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.line, paddingHorizontal: 14 }}>
               {redeemRecords.map((record, index) => (
                 <View
                   key={record.id}
@@ -147,7 +147,7 @@ export default function RedeemScreen() {
               ))}
             </View>
           ) : (
-            <View style={{ padding: 20, borderRadius: 18, backgroundColor: colors.surface, alignItems: "center" }}>
+            <View style={{ padding: 20, borderRadius: 0, backgroundColor: colors.surface, alignItems: "center" }}>
               <Text style={{ fontSize: 11, color: colors.faint }}>还没有兑换记录</Text>
             </View>
           )}
@@ -161,7 +161,7 @@ export default function RedeemScreen() {
           style={{
             marginTop: 16,
             padding: 14,
-            borderRadius: 16,
+            borderRadius: 0,
             backgroundColor: colors.brandSoft,
             flexDirection: "row",
             alignItems: "center",

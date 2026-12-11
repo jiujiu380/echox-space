@@ -1,23 +1,21 @@
 import { Ionicons } from "@expo/vector-icons";
-import { LinearGradient } from "expo-linear-gradient";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import {
-  Image,
   Pressable,
   RefreshControl,
   ScrollView,
   type ScrollViewInstance,
-  StyleSheet,
   Text,
   View,
   useWindowDimensions
 } from "react-native";
 import { AppRow, SourceCard } from "../../components/cards";
-import { EmptyState, Logo, Screen, Segmented } from "../../components/ui";
+import { EmptyState, MicroLabel, Screen, SectionTitle, Segmented, TopBar } from "../../components/ui";
 import { useApp } from "../../lib/app-context";
 import { compact } from "../../lib/format";
 import { useTheme } from "../../lib/theme-context";
+import { mono } from "../../theme";
 
 type TabKey = "sources" | "apps";
 
@@ -36,12 +34,12 @@ export default function ResourcesScreen() {
   }, [params.tab]);
 
   const layoutWidth = Math.min(width, 560);
-  const columnWidth = (layoutWidth - 36 - 12) / 2;
+  const columnWidth = (layoutWidth - 32 - 8) / 2;
   const columns = useMemo(() => {
     const cols: [typeof sources, typeof sources] = [[], []];
     const heights = [0, 0];
     sources.forEach((item) => {
-      const h = columnWidth / item.coverAspect + 96;
+      const h = columnWidth / item.coverAspect + 100;
       const target = heights[0] <= heights[1] ? 0 : 1;
       cols[target].push(item);
       heights[target] += h;
@@ -62,10 +60,11 @@ export default function ResourcesScreen() {
 
   return (
     <Screen>
+      <TopBar />
       <ScrollView
         ref={scrollRef}
         showsVerticalScrollIndicator={false}
-        contentContainerStyle={{ paddingBottom: 120 }}
+        contentContainerStyle={{ paddingBottom: 100 }}
         refreshControl={
           <RefreshControl
             refreshing={refreshing}
@@ -76,11 +75,7 @@ export default function ResourcesScreen() {
           />
         }
       >
-        <View style={{ alignItems: "center", paddingTop: 8, paddingBottom: 18 }}>
-          <Logo width={132} />
-        </View>
-
-        <View style={{ paddingHorizontal: 18 }}>
+        <View style={{ paddingHorizontal: 16, paddingTop: 14 }}>
           <Segmented
             options={[
               { key: "sources", label: "源码空间" },
@@ -95,21 +90,19 @@ export default function ResourcesScreen() {
         </View>
 
         {tab === "sources" ? (
-          <View style={{ marginTop: 18 }}>
-            <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "flex-end", paddingHorizontal: 18, marginBottom: 12 }}>
-              <View>
-                <Text style={{ fontSize: 17, fontWeight: "700", color: colors.ink, letterSpacing: -0.2 }}>源码空间</Text>
-                <Text style={{ fontSize: 11, color: colors.faint, marginTop: 4 }}>下载、阅读，也把你的作品留在这里</Text>
-              </View>
+          <View style={{ paddingHorizontal: 16 }}>
+            <SectionTitle title="源码空间" label="SOURCE LIBRARY" caption="下载、阅读，也把你的作品留在这里" />
+            <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center", paddingVertical: 10 }}>
+              <MicroLabel>{String(sources.length).padStart(2, "0")} PROJECTS</MicroLabel>
               <View style={{ flexDirection: "row", alignItems: "center", gap: 4 }}>
-                <Ionicons name="sparkles-outline" size={12} color={colors.brand} />
-                <Text style={{ fontSize: 10.5, color: colors.brand, fontWeight: "600" }}>{sources.length} 个作品</Text>
+                <View style={{ width: 5, height: 5, backgroundColor: colors.brand }} />
+                <Text style={{ fontSize: 9, color: colors.faint }}>持续更新</Text>
               </View>
             </View>
             {sources.length ? (
-              <View style={{ flexDirection: "row", gap: 12, paddingHorizontal: 18, alignItems: "flex-start" }}>
+              <View style={{ flexDirection: "row", gap: 8, alignItems: "flex-start" }}>
                 {columns.map((col, i) => (
-                  <View key={i} style={{ flex: 1, gap: 0 }}>
+                  <View key={i} style={{ flex: 1, gap: 8 }}>
                     {col.map((item) => (
                       <SourceCard key={item.id} source={item} width={columnWidth} />
                     ))}
@@ -121,55 +114,61 @@ export default function ResourcesScreen() {
             )}
           </View>
         ) : (
-          <View style={{ paddingHorizontal: 18, marginTop: 18 }}>
-            <View style={{ marginBottom: 14 }}>
-              <Text style={{ fontSize: 17, fontWeight: "700", color: colors.ink, letterSpacing: -0.2 }}>应用市场</Text>
-              <Text style={{ fontSize: 11, color: colors.faint, marginTop: 4 }}>被认真挑选过的应用，每一款都值得装进手机</Text>
+          <View style={{ paddingHorizontal: 16 }}>
+            <SectionTitle title="应用市场" label="APP MARKET" caption="被认真挑选过的应用，每一款都值得装进手机" />
+            <View style={{ paddingVertical: 10, flexDirection: "row", justifyContent: "space-between" }}>
+              <MicroLabel>{String(apps.length).padStart(2, "0")} APPS</MicroLabel>
+              <Text style={{ fontSize: 9, color: colors.faint }}>人工复核 · 无捆绑</Text>
             </View>
 
             {featured ? (
               <Pressable
                 onPress={() => router.push({ pathname: "/app/[id]", params: { id: String(featured.id) } })}
-                style={({ pressed }) => ({ opacity: pressed ? 0.94 : 1, marginBottom: 14 })}
+                style={({ pressed }) => ({ opacity: pressed ? 0.9 : 1, marginBottom: 12 })}
               >
-                <LinearGradient
-                  colors={["#0A1A30", "#11417A"]}
-                  start={{ x: 0, y: 0 }}
-                  end={{ x: 1, y: 1 }}
-                  style={{ borderRadius: 22, padding: 18, overflow: "hidden" }}
-                >
-                  <View style={StyleSheet.absoluteFill}>
-                    <View style={{ position: "absolute", right: -46, top: -56, width: 190, height: 190, borderRadius: 95, borderWidth: 1, borderColor: "rgba(255,255,255,0.12)" }} />
-                    <View style={{ position: "absolute", right: -10, top: -20, width: 120, height: 120, borderRadius: 60, borderWidth: 1, borderColor: "rgba(255,255,255,0.1)" }} />
+                <View style={{ backgroundColor: colors.navy, borderWidth: 1, borderColor: colors.navy, padding: 16, overflow: "hidden" }}>
+                  <View pointerEvents="none" style={{ position: "absolute", right: 0, top: 0, bottom: 0, width: 120 }}>
+                    <View style={{ position: "absolute", right: 24, top: 0, bottom: 0, width: 1, backgroundColor: "rgba(255,255,255,0.09)" }} />
+                    <View style={{ position: "absolute", right: 58, top: 0, bottom: 0, width: 1, backgroundColor: "rgba(255,255,255,0.06)" }} />
+                    <View style={{ position: "absolute", right: 0, bottom: 25, height: 1, width: 100, backgroundColor: "rgba(255,255,255,0.08)" }} />
+                    <Text style={{ position: "absolute", right: 8, bottom: -20, fontSize: 74, fontWeight: "700", color: "rgba(255,255,255,0.045)", fontFamily: mono }}>01</Text>
                   </View>
-                  <View style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
-                    <Ionicons name="sparkles" size={12} color="#8FC1FF" />
-                    <Text style={{ fontSize: 10, color: "#8FC1FF", letterSpacing: 1.4, fontWeight: "700" }}>EDITOR'S CHOICE</Text>
-                  </View>
-                  <View style={{ flexDirection: "row", alignItems: "center", marginTop: 16 }}>
-                    <View style={{ width: 62, height: 62, borderRadius: 18, overflow: "hidden", backgroundColor: "#2E8BFF" }}>
-                      <LinearGradient colors={[featured.color, "#0B4EA2"]} style={{ flex: 1, alignItems: "center", justifyContent: "center" }}>
-                        <Text style={{ color: "#fff", fontSize: 27, fontWeight: "700" }}>{featured.name.slice(0, 1)}</Text>
-                      </LinearGradient>
+                  <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}>
+                    <View style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
+                      <View style={{ width: 5, height: 5, backgroundColor: "#8FC1FF" }} />
+                      <Text style={{ fontSize: 8.5, color: "#8FC1FF", letterSpacing: 1.8, fontWeight: "700" }}>EDITOR'S CHOICE</Text>
                     </View>
-                    <View style={{ flex: 1, marginLeft: 13 }}>
-                      <Text style={{ color: "#FFFFFF", fontSize: 19, fontWeight: "700" }}>{featured.name}</Text>
-                      <Text style={{ color: "rgba(220,235,255,0.72)", fontSize: 11, marginTop: 4 }}>
-                        {featured.category} · {featured.version}
+                    <Text style={{ fontSize: 8, color: "rgba(255,255,255,0.36)", fontFamily: mono }}>FEATURED / 01</Text>
+                  </View>
+                  <View style={{ flexDirection: "row", alignItems: "center", marginTop: 18 }}>
+                    <View style={{ width: 58, height: 58, backgroundColor: featured.color, alignItems: "center", justifyContent: "center", borderWidth: 1, borderColor: "rgba(255,255,255,0.22)" }}>
+                      <Text style={{ color: "#fff", fontSize: 26, fontWeight: "700" }}>{featured.name.slice(0, 1)}</Text>
+                    </View>
+                    <View style={{ flex: 1, marginLeft: 12 }}>
+                      <Text style={{ color: "#FFFFFF", fontSize: 20, fontWeight: "700", letterSpacing: -0.4 }}>{featured.name}</Text>
+                      <Text style={{ color: "rgba(220,235,255,0.6)", fontSize: 9.5, marginTop: 4, letterSpacing: 0.4 }}>
+                        {featured.category} · V{featured.version}
                       </Text>
                       <View style={{ flexDirection: "row", alignItems: "center", gap: 10, marginTop: 6 }}>
                         <View style={{ flexDirection: "row", alignItems: "center", gap: 3 }}>
-                          <Ionicons name="star" size={10} color="#F2C06B" />
-                          <Text style={{ color: "#F2C06B", fontSize: 10.5 }}>{featured.rating.toFixed(1)}</Text>
+                          <Ionicons name="star" size={9} color="#E8BE79" />
+                          <Text style={{ color: "#E8BE79", fontSize: 9.5, fontFamily: mono }}>{featured.rating.toFixed(1)}</Text>
                         </View>
-                        <Text style={{ color: "rgba(220,235,255,0.6)", fontSize: 10.5 }}>{compact(featured.downloads)} 次下载</Text>
+                        <Text style={{ color: "rgba(220,235,255,0.5)", fontSize: 9.5, fontFamily: mono }}>{compact(featured.downloads)} DL</Text>
                       </View>
                     </View>
                   </View>
-                  <Text numberOfLines={2} style={{ color: "rgba(226,239,255,0.74)", fontSize: 11.5, lineHeight: 18, marginTop: 14 }}>
+                  <Text numberOfLines={2} style={{ color: "rgba(226,239,255,0.64)", fontSize: 10.5, lineHeight: 17, marginTop: 14 }}>
                     {featured.description}
                   </Text>
-                </LinearGradient>
+                  <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", marginTop: 14, paddingTop: 11, borderTopWidth: 1, borderTopColor: "rgba(255,255,255,0.12)" }}>
+                    <Text style={{ fontSize: 8, letterSpacing: 1.4, color: "rgba(255,255,255,0.4)", fontFamily: mono }}>CURATED BY ECHO SPACE</Text>
+                    <View style={{ flexDirection: "row", alignItems: "center", gap: 4 }}>
+                      <Text style={{ color: "#FFFFFF", fontSize: 10, fontWeight: "600" }}>查看应用</Text>
+                      <Ionicons name="arrow-forward" size={11} color="#FFFFFF" />
+                    </View>
+                  </View>
+                </View>
               </Pressable>
             ) : null}
 

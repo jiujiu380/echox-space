@@ -21,7 +21,7 @@ export function BannerCarousel({ banners, interval }: { banners: Banner[]; inter
   const { colors } = useTheme();
   const router = useRouter();
   const toast = useToast();
-  const cardWidth = Math.min(width, 560) - 36;
+  const cardWidth = Math.min(width, 560) - 32;
   const scrollRef = useRef<ScrollViewInstance | null>(null);
   const [index, setIndex] = useState(0);
   const indexRef = useRef(0);
@@ -69,10 +69,7 @@ export function BannerCarousel({ banners, interval }: { banners: Banner[]; inter
   return (
     <View>
       <View
-        style={[
-          styles.frame,
-          { width: cardWidth, borderColor: colors.line, backgroundColor: colors.surface, shadowColor: colors.ink }
-        ]}
+        style={[styles.frame, { width: cardWidth, borderColor: colors.line, backgroundColor: colors.surface }]}
       >
         <ScrollView
           ref={scrollRef}
@@ -91,32 +88,36 @@ export function BannerCarousel({ banners, interval }: { banners: Banner[]; inter
           }}
           scrollEventThrottle={16}
         >
-          {banners.map((item) => (
+          {banners.map((item, itemIndex) => (
             <Pressable key={item.id} onPress={() => open(item.link)} style={{ width: cardWidth }}>
               <Image
                 source={typeof item.image === "string" ? { uri: item.image } : item.image}
                 style={{ width: cardWidth, height: cardWidth / 1.85 }}
                 resizeMode="cover"
               />
+              <LinearGradient
+                colors={["rgba(4,12,24,0.05)", "rgba(4,12,24,0.15)", "rgba(4,12,24,0.82)"]}
+                style={StyleSheet.absoluteFill}
+              />
+              <View style={styles.index}>
+                <Text style={styles.indexText}>
+                  {String(itemIndex + 1).padStart(2, "0")} / {String(banners.length).padStart(2, "0")}
+                </Text>
+              </View>
               {item.showText && (item.title || item.subtitle) ? (
-                <>
-                  <LinearGradient
-                    colors={["transparent", "rgba(4,12,24,0.1)", "rgba(4,12,24,0.8)"]}
-                    style={StyleSheet.absoluteFill}
-                  />
-                  <View style={styles.copy}>
-                    {item.title ? (
-                      <Text style={styles.title} numberOfLines={1}>
-                        {item.title}
-                      </Text>
-                    ) : null}
-                    {item.subtitle ? (
-                      <Text style={styles.subtitle} numberOfLines={1}>
-                        {item.subtitle}
-                      </Text>
-                    ) : null}
-                  </View>
-                </>
+                <View style={styles.copy}>
+                  <Text style={styles.kicker}>ECHO SPACE</Text>
+                  {item.title ? (
+                    <Text style={styles.title} numberOfLines={2}>
+                      {item.title}
+                    </Text>
+                  ) : null}
+                  {item.subtitle ? (
+                    <Text style={styles.subtitle} numberOfLines={1}>
+                      {item.subtitle}
+                    </Text>
+                  ) : null}
+                </View>
               ) : null}
             </Pressable>
           ))}
@@ -128,8 +129,8 @@ export function BannerCarousel({ banners, interval }: { banners: Banner[]; inter
               style={[
                 styles.dot,
                 {
-                  width: i === index ? 14 : 5,
-                  backgroundColor: i === index ? "#FFFFFF" : "rgba(255,255,255,0.55)"
+                  width: 18,
+                  backgroundColor: i === index ? "#FFFFFF" : "rgba(255,255,255,0.32)"
                 }
               ]}
             />
@@ -143,28 +144,31 @@ export function BannerCarousel({ banners, interval }: { banners: Banner[]; inter
 const styles = StyleSheet.create({
   frame: {
     alignSelf: "center",
-    borderRadius: 22,
     overflow: "hidden",
-    borderWidth: StyleSheet.hairlineWidth,
-    shadowOpacity: 0.16,
-    shadowRadius: 22,
-    shadowOffset: { width: 0, height: 12 },
-    elevation: 10
+    borderWidth: 1
   },
-  copy: { position: "absolute", left: 18, right: 18, bottom: 17 },
-  title: { color: "#FFFFFF", fontSize: 17.5, fontWeight: "700", letterSpacing: 0.1 },
-  subtitle: { color: "rgba(255,255,255,0.82)", fontSize: 11.5, marginTop: 5 },
+  index: {
+    position: "absolute",
+    left: 12,
+    top: 12,
+    paddingHorizontal: 7,
+    paddingVertical: 4,
+    backgroundColor: "rgba(6,14,26,0.48)",
+    borderWidth: 1,
+    borderColor: "rgba(255,255,255,0.22)"
+  },
+  indexText: { color: "#FFFFFF", fontSize: 8, letterSpacing: 1, fontFamily: "monospace" },
+  copy: { position: "absolute", left: 16, right: 16, bottom: 18 },
+  kicker: { color: "rgba(255,255,255,0.6)", fontSize: 8, letterSpacing: 2.2, marginBottom: 7, fontWeight: "600" },
+  title: { color: "#FFFFFF", fontSize: 22, fontWeight: "700", letterSpacing: -0.3, lineHeight: 29 },
+  subtitle: { color: "rgba(255,255,255,0.66)", fontSize: 10.5, marginTop: 7 },
   dots: {
     position: "absolute",
-    top: 12,
     right: 14,
+    top: 16,
     flexDirection: "row",
     gap: 4,
-    alignItems: "center",
-    paddingHorizontal: 8,
-    height: 20,
-    borderRadius: 10,
-    backgroundColor: "rgba(6,14,26,0.28)"
+    alignItems: "center"
   },
-  dot: { height: 5, borderRadius: 3 }
+  dot: { height: 3 }
 });

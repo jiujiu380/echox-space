@@ -137,7 +137,7 @@ export const api = {
   checkin: () => request<{ reward: number; streak: number; coins: number }>("checkin", { method: "POST" }),
   redeem: (code: string) =>
     request<{ reward: string; coins: number; proof: string }>("redeem", { method: "POST", body: { code } }),
-  updateProfile: (payload: { nickname?: string; bio?: string; avatar?: string }) =>
+  updateProfile: (payload: { nickname?: string; bio?: string; phone?: string; avatar?: string }) =>
     request<{ user: User }>("updateProfile", { method: "POST", body: payload }),
   ranking: (type: RankType) => request<RankEntry[]>("ranking", { query: { type } }),
   notifications: (kind: string) => request<NotificationItem[]>("notifications", { query: { kind } }),

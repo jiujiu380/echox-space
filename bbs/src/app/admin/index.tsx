@@ -145,14 +145,14 @@ export default function AdminGateScreen() {
       <PageHeader title="管理中心" subtitle="仅限管理员与审核员" />
       <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === "ios" ? "padding" : "height"}>
         <ScrollView showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled" contentContainerStyle={{ paddingHorizontal: 18, paddingBottom: 36 }}>
-          <View style={{ borderRadius: 22, overflow: "hidden" }}>
+          <View style={{ borderRadius: 0, overflow: "hidden" }}>
             <LinearGradient
               colors={isDark ? ["#0D1A2C", "#152A44"] : ["#0B1A2E", "#123A66"]}
               start={{ x: 0, y: 0 }}
               end={{ x: 1, y: 1 }}
               style={{ padding: 20 }}
             >
-              <View style={{ width: 46, height: 46, borderRadius: 15, backgroundColor: "rgba(255,255,255,0.1)", alignItems: "center", justifyContent: "center", borderWidth: 1, borderColor: "rgba(255,255,255,0.14)" }}>
+              <View style={{ width: 46, height: 46, borderRadius: 0, backgroundColor: "rgba(255,255,255,0.1)", alignItems: "center", justifyContent: "center", borderWidth: 1, borderColor: "rgba(255,255,255,0.14)" }}>
                 <Ionicons name="shield-checkmark" size={22} color="#8FC1FF" />
               </View>
               <Text style={{ fontSize: 20, fontWeight: "700", color: "#FFFFFF", marginTop: 14 }}>站务人员身份验证</Text>
@@ -163,7 +163,7 @@ export default function AdminGateScreen() {
                 {STEPS.map((step, index) => (
                   <React.Fragment key={step}>
                     <View style={{ flexDirection: "row", alignItems: "center", gap: 5 }}>
-                      <View style={{ width: 16, height: 16, borderRadius: 8, backgroundColor: "rgba(255,255,255,0.14)", alignItems: "center", justifyContent: "center" }}>
+                      <View style={{ width: 16, height: 16, borderRadius: 0, backgroundColor: "rgba(255,255,255,0.14)", alignItems: "center", justifyContent: "center" }}>
                         <Text style={{ fontSize: 8, color: "rgba(255,255,255,0.8)", fontWeight: "700" }}>{index + 1}</Text>
                       </View>
                       <Text style={{ fontSize: 9, color: "rgba(255,255,255,0.62)" }}>{step}</Text>
@@ -175,9 +175,9 @@ export default function AdminGateScreen() {
             </LinearGradient>
           </View>
 
-          <View style={{ marginTop: 14, borderRadius: 20, backgroundColor: colors.surface, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.line, padding: 16 }}>
+          <View style={{ marginTop: 14, borderRadius: 0, backgroundColor: colors.surface, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.line, padding: 16 }}>
             <Text style={{ fontSize: 10.5, color: colors.sub, marginBottom: 6 }}>管理密钥</Text>
-            <View style={{ flexDirection: "row", alignItems: "center", height: 46, borderRadius: 12, borderWidth: 1, borderColor: colors.line, backgroundColor: colors.surfaceAlt, paddingHorizontal: 12, gap: 8 }}>
+            <View style={{ flexDirection: "row", alignItems: "center", height: 46, borderRadius: 0, borderWidth: 1, borderColor: colors.line, backgroundColor: colors.surfaceAlt, paddingHorizontal: 12, gap: 8 }}>
               <Ionicons name="key-outline" size={15} color={colors.faint} />
               <TextInput
                 value={key}
@@ -190,7 +190,7 @@ export default function AdminGateScreen() {
             </View>
 
             <Text style={{ fontSize: 10.5, color: colors.sub, marginTop: 14, marginBottom: 6 }}>管理员邮箱</Text>
-            <View style={{ flexDirection: "row", alignItems: "center", height: 46, borderRadius: 12, borderWidth: 1, borderColor: colors.line, backgroundColor: colors.surfaceAlt, paddingHorizontal: 12, gap: 8 }}>
+            <View style={{ flexDirection: "row", alignItems: "center", height: 46, borderRadius: 0, borderWidth: 1, borderColor: colors.line, backgroundColor: colors.surfaceAlt, paddingHorizontal: 12, gap: 8 }}>
               <Ionicons name="mail-outline" size={15} color={colors.faint} />
               <TextInput
                 value={email}
@@ -205,7 +205,7 @@ export default function AdminGateScreen() {
 
             <Text style={{ fontSize: 10.5, color: colors.sub, marginTop: 14, marginBottom: 6 }}>邮箱验证码</Text>
             <View style={{ flexDirection: "row", gap: 8 }}>
-              <View style={{ flex: 1, flexDirection: "row", alignItems: "center", height: 46, borderRadius: 12, borderWidth: 1, borderColor: colors.line, backgroundColor: colors.surfaceAlt, paddingHorizontal: 12, gap: 8 }}>
+              <View style={{ flex: 1, flexDirection: "row", alignItems: "center", height: 46, borderRadius: 0, borderWidth: 1, borderColor: colors.line, backgroundColor: colors.surfaceAlt, paddingHorizontal: 12, gap: 8 }}>
                 <Ionicons name="mail-unread-outline" size={15} color={colors.faint} />
                 <TextInput
                   value={emailCode}
@@ -220,7 +220,7 @@ export default function AdminGateScreen() {
               <Pressable
                 onPress={sendCode}
                 disabled={countdown > 0}
-                style={{ width: 104, height: 46, borderRadius: 12, backgroundColor: countdown > 0 ? colors.surfaceAlt : colors.brandSoft, alignItems: "center", justifyContent: "center" }}
+                style={{ width: 104, height: 46, borderRadius: 0, backgroundColor: countdown > 0 ? colors.surfaceAlt : colors.brandSoft, alignItems: "center", justifyContent: "center" }}
               >
                 <Text style={{ fontSize: 10.5, color: countdown > 0 ? colors.faint : colors.brand, fontWeight: "600" }}>
                   {countdown > 0 ? countdown + "s 后重发" : "获取验证码"}
@@ -230,7 +230,7 @@ export default function AdminGateScreen() {
 
             <Text style={{ fontSize: 10.5, color: colors.sub, marginTop: 14, marginBottom: 6 }}>图形验证码</Text>
             <View style={{ flexDirection: "row", gap: 8 }}>
-              <View style={{ flex: 1, height: 48, flexDirection: "row", alignItems: "center", borderRadius: 12, borderWidth: 1, borderColor: colors.line, backgroundColor: colors.surfaceAlt, paddingHorizontal: 12 }}>
+              <View style={{ flex: 1, height: 48, flexDirection: "row", alignItems: "center", borderRadius: 0, borderWidth: 1, borderColor: colors.line, backgroundColor: colors.surfaceAlt, paddingHorizontal: 12 }}>
                 <TextInput
                   value={captcha}
                   onChangeText={setCaptcha}
@@ -244,7 +244,7 @@ export default function AdminGateScreen() {
               </View>
               <Pressable onPress={refreshCaptcha} style={{ height: 48 }}>
                 {remote?.image ? (
-                  <Image source={{ uri: remote.image }} style={{ width: 138, height: 48, borderRadius: 11 }} resizeMode="cover" />
+                  <Image source={{ uri: remote.image }} style={{ width: 138, height: 48, borderRadius: 0 }} resizeMode="cover" />
                 ) : (
                   <CodeCaptcha code={localCode} />
                 )}

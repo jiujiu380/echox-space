@@ -71,7 +71,7 @@ export default function LoginScreen() {
                 <Text style={{ fontSize: 14, fontWeight: mode === item ? "700" : "500", color: mode === item ? colors.ink : colors.faint }}>
                   {item === "login" ? "登录" : "注册"}
                 </Text>
-                {mode === item ? <View style={{ height: 2, borderRadius: 1, backgroundColor: colors.brand, marginTop: 5 }} /> : null}
+                {mode === item ? <View style={{ height: 2, borderRadius: 0, backgroundColor: colors.brand, marginTop: 5 }} /> : null}
               </Pressable>
             ))}
           </View>
@@ -79,7 +79,7 @@ export default function LoginScreen() {
           {mode === "register" ? (
             <View style={{ marginBottom: 10 }}>
               <Text style={{ fontSize: 10.5, color: colors.sub, marginBottom: 6, marginLeft: 2 }}>昵称</Text>
-              <View style={{ flexDirection: "row", alignItems: "center", height: 50, borderRadius: 14, borderWidth: 1, borderColor: colors.line, backgroundColor: colors.surface, paddingHorizontal: 14, gap: 9 }}>
+              <View style={{ flexDirection: "row", alignItems: "center", height: 50, borderRadius: 0, borderWidth: 1, borderColor: colors.line, backgroundColor: colors.surface, paddingHorizontal: 14, gap: 9 }}>
                 <Ionicons name="person-outline" size={16} color={colors.faint} />
                 <TextInput
                   value={nickname}
@@ -94,7 +94,7 @@ export default function LoginScreen() {
           ) : null}
 
           <Text style={{ fontSize: 10.5, color: colors.sub, marginBottom: 6, marginLeft: 2 }}>{mode === "login" ? "邮箱 / 用户名" : "邮箱"}</Text>
-          <View style={{ flexDirection: "row", alignItems: "center", height: 50, borderRadius: 14, borderWidth: 1, borderColor: colors.line, backgroundColor: colors.surface, paddingHorizontal: 14, gap: 9 }}>
+          <View style={{ flexDirection: "row", alignItems: "center", height: 50, borderRadius: 0, borderWidth: 1, borderColor: colors.line, backgroundColor: colors.surface, paddingHorizontal: 14, gap: 9 }}>
             <Ionicons name="mail-outline" size={16} color={colors.faint} />
             <TextInput
               value={account}
@@ -109,7 +109,7 @@ export default function LoginScreen() {
           </View>
 
           <Text style={{ fontSize: 10.5, color: colors.sub, marginTop: 14, marginBottom: 6, marginLeft: 2 }}>密码</Text>
-          <View style={{ flexDirection: "row", alignItems: "center", height: 50, borderRadius: 14, borderWidth: 1, borderColor: colors.line, backgroundColor: colors.surface, paddingHorizontal: 14, gap: 9 }}>
+          <View style={{ flexDirection: "row", alignItems: "center", height: 50, borderRadius: 0, borderWidth: 1, borderColor: colors.line, backgroundColor: colors.surface, paddingHorizontal: 14, gap: 9 }}>
             <Ionicons name="lock-closed-outline" size={16} color={colors.faint} />
             <TextInput
               value={password}
@@ -147,7 +147,7 @@ export default function LoginScreen() {
           </View>
 
           {!online ? (
-            <View style={{ marginTop: 26, padding: 14, borderRadius: 16, backgroundColor: colors.surfaceAlt, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.line }}>
+            <View style={{ marginTop: 26, padding: 14, borderRadius: 0, backgroundColor: colors.surfaceAlt, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.line }}>
               <View style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
                 <Ionicons name="flask-outline" size={13} color={colors.brand} />
                 <Text style={{ fontSize: 10.5, color: colors.ink, fontWeight: "600" }}>本地演示模式</Text>

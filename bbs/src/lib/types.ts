@@ -14,6 +14,8 @@ export type User = {
   coins: number;
   joinedAt: string;
   bio?: string;
+  email?: string;
+  phone?: string;
   inviteCode?: string;
 };
 
